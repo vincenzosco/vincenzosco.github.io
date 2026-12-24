@@ -34,15 +34,15 @@
 <body class="bg-[#0a0a0a] text-slate-200 selection:bg-accent selection:text-white overflow-x-hidden font-sans antialiased">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-white/10 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2 text-xs text-slate-300 shadow-2xl translate-y-[120px] transition-transform duration-300 pointer-events-none"></div>
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-4 py-2 text-xs text-slate-300 shadow-2xl translate-y-[120px] transition-transform duration-300 pointer-events-none"></div>
 
   <!-- Nav -->
-  <nav class="fixed w-full z-50 border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-md" id="navbar">
+  <nav class="navbar" id="navbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
-        <a href="#" class="flex items-center gap-2 group" aria-label="Home">
-          <div class="w-7 h-7 rounded-lg bg-accent hover:bg-accent-hover flex items-center justify-center text-white font-display font-bold text-sm tracking-tighter shadow-lg shadow-accent/20 group-hover:scale-105 transition-transform duration-300">V</div>
-          <span class="font-display font-semibold text-white tracking-tight">Vincenzo<span class="text-accent">Scopacasa</span></span>
+        <a href="#" class="flex items-center gap-3 group nav-group" aria-label="Home">
+          <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="nav-logo" loading="eager">
+          <span class="font-display font-semibold text-white tracking-tight">Vincenzo<span class="ml-1 text-accent">Scopacasa</span></span>
         </a>
 
         <div class="hidden md:flex items-center gap-6 font-medium text-sm text-slate-400">
@@ -55,9 +55,9 @@
         </div>
 
         <div class="flex items-center gap-3">
-          <button id="langBtn" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
-          <button id="themeBtn" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
-          <button class="bg-accent hover:bg-accent-hover text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-lg shadow-accent/25" data-it="cta.contact" data-en="cta.contact">Contattami</button>
+          <button id="langBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
+          <button id="themeBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
+          <button class="bg-accent hover:bg-[#0284c7] text-white px-3 py-1.5 rounded-full text-xs font-semibold transition-all shadow-lg shadow-accent/25" data-it="cta.contact" data-en="cta.contact">Contattami</button>
         </div>
       </div>
     </div>
@@ -66,29 +66,28 @@
   <!-- Hero -->
   <section id="home" class="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-accent uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+      <div class="reveal" style="--delay: 0ms">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-accent uppercase hero-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent badge-dot"></span>
           <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
         </div>
         <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-tight text-white leading-[1.05] mb-6">Vincenzo Scopacasa</h1>
-        <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-lg leading-relaxed" id="heroSub">
+        <p class="hero-sub text-lg md:text-xl text-slate-400 mb-10 max-w-lg leading-relaxed" id="heroSub">
           <span data-it="hero.sub.it" data-en="hero.sub.en" style="display:inline">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#projects" class="group relative px-6 py-3 bg-accent hover:bg-accent-hover text-white rounded-xl font-semibold shadow-lg shadow-accent/30 transition-all hover:shadow-accent/50 hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
+          <a href="#projects" class="group relative px-6 py-3 bg-accent hover:bg-[#0284c7] text-white rounded-xl font-semibold shadow-lg shadow-accent/30 transition-all hover:shadow-accent/50 hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
             <span data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti</span>
             <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
           </a>
-          <a href="#contact" class="px-6 py-3 rounded-xl font-semibold border border-white/10 hover:border-accent/60 hover:text-accent transition-all flex items-center justify-center gap-2 hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
+          <a href="#contact" class="px-6 py-3 rounded-full font-semibold border border-white/10 hover:border-accent/60 hover:text-accent transition-all flex items-center justify-center gap-2 hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
         </div>
       </div>
 
-      <div class="flex justify-center">
-        <div class="device-frame w-64 md:w-80 bg-[#111] rounded-2xl border border-white/10 p-[6px] shadow-2xl overflow-hidden">
-          <div class="h-full bg-[#0a0a0a] rounded-xl overflow-hidden border border-white/5 flex flex-col items-center justify-center p-4">
-            <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="w-full h-full object-cover rounded-xl" style="max-width: 220px; max-height: 220px;">
-          </div>
+      <div class="flex justify-center reveal" style="--delay: 100ms">
+        <div class="profile-frame relative">
+          <div class="profile-glow"></div>
+          <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="relative z-10" loading="eager">
         </div>
       </div>
     </div>
@@ -98,27 +97,24 @@
   <section id="about" class="py-24 border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 relative">
-          <div class="relative h-[420px]">
-            <div class="absolute inset-0 bg-accent/5 rounded-2xl blur-md"></div>
-            <div class="relative h-full rounded-2xl border border-white/10 bg-[#0f172a] overflow-hidden shadow-xl flex items-center justify-center p-8">
-              <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="w-48 h-48 rounded-full object-cover border-4 border-white/10 shadow-2xl" style="max-width: none;">
-            </div>
+        <div class="lg:col-span-6 relative reveal" style="--delay: 0ms">
+          <div class="about-image">
+            <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager">
           </div>
         </div>
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-6 reveal" style="--delay: 100ms">
           <div class="flex flex-col lg:pl-12">
             <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 tracking-tight" id="aboutTitle" data-it="about.title" data-en="about.title">Chi sono</h2>
             <p class="text-slate-400 text-lg leading-relaxed mb-6" id="aboutText1" data-it="about.text1" data-en="about.text1"></p>
             <p class="text-slate-400 text-lg leading-relaxed mb-10" id="aboutText2" data-it="about.text2" data-en="about.text2"></p>
-            <div class="grid grid-cols-2 gap-6">
-              <div class="p-6 rounded-xl bg-[#0f172a] border border-white/10">
-                <div id="aboutYears" class="text-3xl font-display font-bold text-white" data-it="about.years" data-en="about.years">1</div>
-                <div class="text-xs text-slate-400 uppercase tracking-wider mt-2" data-it="about.yearsLabel" data-en="about.yearsLabel">anno di esperienza</div>
+            <div class="about-stats">
+              <div class="stat-card">
+                <div id="aboutYears" class="stat-number" data-it="about.years" data-en="about.years">1</div>
+                <div class="stat-label" data-it="about.yearsLabel" data-en="about.yearsLabel">anno di esperienza</div>
               </div>
-              <div class="p-6 rounded-xl bg-[#0f172a] border border-white/10">
-                <div id="aboutApps" class="text-3xl font-display font-bold text-white" data-it="about.apps" data-en="about.apps">2</div>
-                <div class="text-xs text-slate-400 uppercase tracking-wider mt-2" data-it="about.appsLabel" data-en="about.appsLabel">app pubblicate</div>
+              <div class="stat-card">
+                <div id="aboutApps" class="stat-number" data-it="about.apps" data-en="about.apps">2</div>
+                <div class="stat-label" data-it="about.appsLabel" data-en="about.appsLabel">app pubblicate</div>
               </div>
             </div>
           </div>
@@ -130,23 +126,23 @@
   <!-- Skills -->
   <section id="skills" class="py-24 bg-[#0f172a] border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4 tracking-tight" id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
-        <p class="text-slate-400" id="skillsSub" data-it="skills.sub" data-en="skills.sub"></p>
+      <div class="section-header reveal" style="--delay: 0ms">
+        <h2 class="" id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
+        <p id="skillsSub" data-it="skills.sub" data-en="skills.sub"></p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
-        <div>
+        <div class="reveal" style="--delay: 0ms">
           <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsMobile" data-it="skills.mobile" data-en="skills.mobile">Mobile</h3>
           <div class="space-y-5" id="skillsMobileList"></div>
         </div>
-        <div>
+        <div class="reveal" style="--delay: 100ms">
           <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsFullstack" data-it="skills.fullstack" data-en="skills.fullstack">Full Stack</h3>
           <div class="space-y-5" id="skillsFullstackList"></div>
         </div>
-        <div>
+        <div class="reveal" style="--delay: 200ms">
           <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsTools" data-it="skills.tools" data-en="skills.tools">Tool</h3>
-          <div class="flex flex-wrap gap-2" id="skillsToolsList"></div>
+          <div class="tool-pills" id="skillsToolsList"></div>
         </div>
       </div>
     </div>
@@ -156,28 +152,28 @@
   <section id="projects" class="py-24 border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-        <div>
+        <div class="reveal" style="--delay: 0ms">
           <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-2 tracking-tight" id="projectsTitle" data-it="projects.title" data-en="projects.title">Progetti</h2>
           <p class="text-slate-400" id="projectsSub" data-it="projects.sub" data-en="projects.sub"></p>
         </div>
-        <div class="flex gap-2" id="projectFilter">
-          <button class="filter-btn active px-4 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold transition-all" data-filter="all" data-it="filter.all" data-en="filter.all">Tutti</button>
-          <button class="filter-btn px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="mobile" data-it="filter.mobile" data-en="filter.mobile">Mobile</button>
-          <button class="filter-btn px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="web" data-it="filter.web" data-en="filter.web">Web</button>
+        <div class="filter-group reveal" style="--delay: 100ms">
+          <button class="filter-btn active px-4 py-1.5 rounded-full bg-accent text-white text-xs font-semibold transition-all" data-filter="all" data-it="filter.all" data-en="filter.all">Tutti</button>
+          <button class="filter-btn px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="mobile" data-it="filter.mobile" data-en="filter.mobile">Mobile</button>
+          <button class="filter-btn px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="web" data-it="filter.web" data-en="filter.web">Web</button>
         </div>
       </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid"></div>
+      <div class="project-grid reveal" id="projectsGrid" style="--delay: 200ms"></div>
     </div>
   </section>
 
   <!-- Experience -->
   <section id="experience" class="py-24 bg-[#0f172a] border-y border-white/5">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4 tracking-tight" id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
-        <p class="text-slate-400" id="expSub" data-it="exp.sub" data-en="exp.sub"></p>
+      <div class="section-header reveal" style="--delay: 0ms">
+        <h2 class="" id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
+        <p id="expSub" data-it="exp.sub" data-en="exp.sub"></p>
       </div>
-      <div class="relative" id="timeline"></div>
+      <div class="timeline reveal" id="timeline" style="--delay: 100ms"></div>
     </div>
   </section>
 
@@ -185,61 +181,61 @@
   <section id="contact" class="py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <div class="p-8 rounded-2xl bg-[#0f172a] border border-white/10 shadow-xl">
+        <div class="reveal" style="--delay: 0ms">
+          <div class="contact-card">
             <h2 class="text-2xl font-display font-bold text-white mb-6" id="contactTitle" data-it="contact.title" data-en="contact.title">Contattami</h2>
             <p class="text-slate-400 mb-8 leading-relaxed" id="contactText" data-it="contact.text" data-en="contact.text"></p>
-            <div class="space-y-4">
-              <a href="mailto:scopacasa.vincenzo@proton.me" class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-accent/50 transition-all group">
-                <i class="fas fa-envelope text-accent w-6"></i>
+            <div class="space-y-3">
+              <a href="mailto:scopacasa.vincenzo@proton.me" class="contact-item" id="contactEmailLink">
+                <i class="fas fa-envelope"></i>
                 <div>
-                  <div class="text-sm font-medium text-white" id="contactEmailLabel" data-it="contact.email" data-en="contact.email">Email</div>
-                  <div class="text-xs text-slate-500" id="contactEmailVal" data-it="contact.emailVal" data-en="contactEmailVal">scopacasa.vincenzo@proton.me</div>
+                  <div class="contact-item__label" id="contactEmailLabel" data-it="contact.email" data-en="contact.email">Email</div>
+                  <div class="contact-item__value" id="contactEmailVal" data-it="contact.emailVal" data-en="contactEmailVal">scopacasa.vincenzo@proton.me</div>
                 </div>
               </a>
-              <a href="https://github.com/vincenzosco" target="_blank" rel="noopener" class="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-accent/50 transition-all group">
-                <i class="fab fa-github text-accent w-6"></i>
+              <a href="https://github.com/vincenzosco" target="_blank" rel="noopener" class="contact-item" id="contactGitHubLink">
+                <i class="fab fa-github"></i>
                 <div>
-                  <div class="text-sm font-medium text-white" id="contactGitHubLabel" data-it="contact.github" data-en="contact.github">GitHub</div>
-                  <div class="text-xs text-slate-500">github.com/vincenzosco</div>
+                  <div class="contact-item__label" id="contactGitHubLabel" data-it="contact.github" data-en="contact.github">GitHub</div>
+                  <div class="contact-item__value">github.com/vincenzosco</div>
                 </div>
               </a>
             </div>
-            <div class="mt-8 flex gap-3">
-              <a href="#" class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 hover:text-accent hover:bg-white/10 transition-all" title="GitHub"><i class="fab fa-github"></i></a>
+            <div class="social-links">
+              <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
             </div>
           </div>
         </div>
-        <div>
+        <div class="reveal" style="--delay: 100ms">
           <form id="contactForm" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider" id="contactFormName" data-it="form.name" data-en="form.name">Nome</label>
-              <input type="text" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="Mario Rossi">
+            <div class="form-group">
+              <label class="form-label" id="contactFormName" data-it="form.name" data-en="form.name">Nome</label>
+              <input type="text" required class="form-input" placeholder="Mario Rossi">
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider" id="contactFormEmail" data-it="form.email" data-en="form.email">Email</label>
-              <input type="email" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="nome@esempio.com">
+            <div class="form-group">
+              <label class="form-label" id="contactFormEmail" data-it="form.email" data-en="form.email">Email</label>
+              <input type="email" required class="form-input" placeholder="nome@esempio.com">
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider" id="contactFormSubject" data-it="form.subject" data-en="form.subject">Oggetto</label>
-              <input type="text" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="Progetto mobile...">
+            <div class="form-group">
+              <label class="form-label" id="contactFormSubject" data-it="form.subject" data-en="form.subject">Oggetto</label>
+              <input type="text" class="form-input" placeholder="Progetto mobile...">
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider" id="contactFormMessage" data-it="form.message" data-en="form.message">Messaggio</label>
-              <textarea rows="5" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="Raccontami della tua idea..."></textarea>
+            <div class="form-group">
+              <label class="form-label" id="contactFormMessage" data-it="form.message" data-en="form.message">Messaggio</label>
+              <textarea rows="5" class="form-input form-textarea" placeholder="Raccontami della tua idea..."></textarea>
             </div>
-            <button type="submit" class="w-full py-4 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold shadow-lg shadow-accent/30 hover:shadow-accent/50 hover:-translate-y-1 transition-all flex items-center justify-center gap-2" id="formBtn" data-it="form.send" data-en="form.send">Invia messaggio</button>
-            <p id="formMsg" class="text-xs text-center text-accent hidden"></p>
+            <button type="submit" class="form-btn" id="formBtn" data-it="form.send" data-en="form.send">Invia messaggio</button>
+            <p id="formMsg" class="form-msg"></p>
           </form>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="border-t border-white/5 bg-[#0a0a0a] py-12">
+  <footer class="py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-lg bg-accent flex items-center justify-center text-white text-xs font-bold">V</div>
+      <div class="flex items-center gap-3">
+        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="footer-brand" loading="eager">
         <span class="font-display font-semibold text-white">Vincenzo Scopacasa</span>
       </div>
       <p class="text-xs text-slate-500" id="footerText" data-it="footer.text" data-en="footer.text">Sviluppatore mobile e full stack. Realizzato con</p>

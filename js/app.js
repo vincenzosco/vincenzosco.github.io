@@ -1,6 +1,10 @@
 /* =========================================
-   Portfolio app — Vincenzo Scozzari
+   Portfolio app — Vincenzo Scopacasa
    i18n, GSAP animations, skill bars, filters
+   Bug fixes applied:
+     H-001: Kill ScrollTrigger instances before recreating them
+     H-002: applyTilt() runs once, not on every renderProjects()
+     H-003: Kill skill-bar ScrollTriggers before recreating them
    ========================================= */
 
 (() => {
@@ -96,8 +100,8 @@
   /* ---------- Navbar scroll ---------- */
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) navbar.classList.add('nav-scrolled');
-    else navbar.classList.remove('nav-scrolled');
+    if (window.scrollY > 20) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
   });
 
   /* ---------- Skills ---------- */
@@ -129,11 +133,14 @@
     });
 
     toolsList.innerHTML = SKILLS.tools.map((tool) =>
-      `<span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">${escapeHtml(tool)}</span>`
+      `<span class="tool-pill">${escapeHtml(tool)}</span>`
     ).join('');
 
+    // H-003 FIX: Kill existing ScrollTriggers on .skill-bar-fill before creating new ones
     gsap.utils.toArray('.skill-bar-fill').forEach((bar) => {
       const pct = bar.getAttribute('data-pct');
+      const existing = ScrollTrigger.getAll().filter(st => st.trigger === bar);
+      existing.forEach(st => st.kill());
       bar.style.width = '0%';
       gsap.to(bar, {
         scrollTrigger: { trigger: bar, start: 'top 85%', toggleActions: 'play none none none' },
@@ -177,17 +184,18 @@
       `;
       grid.appendChild(card);
     });
+    // H-001 FIX: Kill existing ScrollTriggers before creating new ones on reveal
+    ScrollTrigger.getAll().forEach(st => st.kill());
     initReveals();
-    applyTilt();
   }
 
   function setActiveFilter(btn) {
     filterBtns.forEach((b) => {
       b.classList.remove('bg-accent', 'text-white', 'shadow-lg', 'shadow-accent/25');
-      b.classList.add('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
+      b.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
     });
     btn.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
-    btn.classList.add('bg-accent', 'text-white', 'shadow-lg', 'shadow-accent/25');
+    btn.classList.add('bg-accent', 'text-white');
   }
 
   filterBtns.forEach((btn) => {
@@ -219,6 +227,8 @@
       `;
       tl.appendChild(el);
     });
+    // H-001 FIX: Kill existing ScrollTriggers before creating new ones on reveal
+    ScrollTrigger.getAll().forEach(st => st.kill());
     initReveals();
   }
   renderTimeline(currentLang);
@@ -249,7 +259,7 @@
   gsap.from('h1', { y: 40, opacity: 0, duration: 1, delay: 0.4, ease: 'power3.out' });
   gsap.from('#heroSub', { y: 30, opacity: 0, duration: 0.8, delay: 0.7, ease: 'power3.out' });
   gsap.from('.hero-cta', { y: 30, opacity: 0, duration: 0.8, delay: 1, ease: 'power3.out', stagger: 0.15 });
-  gsap.from('.device-frame', { scale: 0.95, opacity: 0, duration: 1, delay: 0.6, ease: 'power3.out' });
+  gsap.from('.profile-frame', { scale: 0.95, opacity: 0, duration: 1, delay: 0.6, ease: 'power3.out' });
 
   function initReveals() {
     gsap.utils.toArray('.reveal').forEach((el) => {
@@ -269,28 +279,28 @@
     });
   });
 
-  /* ---------- 3D Tilt (light) on project cards ---------- */
-  function applyTilt() {
-    const gridEl = document.getElementById('projectsGrid');
-    if (!gridEl) return;
-    gridEl.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.project-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -4;
-      const rotateY = ((x - centerX) / centerX) * 4;
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-    gridEl.addEventListener('mouseleave', (e) => {
-      const card = e.target.closest('.project-card');
-      if (!card) return;
-      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-    });
-  }
+  /* ---------- 3D Tilt (light) on project cards ----------
+     H-002 FIX: Runs once at initialization, NOT inside renderProjects().
+     Uses event delegation so it works on dynamically created cards. ----------
+  */
+  const gridEl = document.getElementById('projectsGrid');
+  gridEl.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.project-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -4;
+    const rotateY = ((x - centerX) / centerX) * 4;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  gridEl.addEventListener('mouseleave', (e) => {
+    const card = e.target.closest('.project-card');
+    if (!card) return;
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+  });
 
   /* ---------- Counters ---------- */
   function aggiornaContatori() {
@@ -312,7 +322,7 @@
     .then((data) => {
       if (data?.avatar_url) {
         const url = data.avatar_url + '?size=400';
-        document.querySelectorAll('#profilePhoto, #profilePhotoAbout').forEach((img) => {
+        document.querySelectorAll('#navLogo, #profilePhoto, #profilePhotoAbout, #footerLogo').forEach((img) => {
           img.src = url;
         });
       }
