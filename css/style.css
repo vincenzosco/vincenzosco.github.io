@@ -74,6 +74,10 @@ body {
   transition: all var(--transition);
 }
 
+/* Utility text/background accent */
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+
 /* Navbar */
 .navbar {
   position: fixed;
@@ -118,9 +122,14 @@ body {
 .btn-accent {
   background: var(--accent);
   color: #fff;
+  box-shadow: 0 10px 24px var(--accent-glow);
 }
 .btn-accent:hover {
   background: var(--accent-hover);
+  box-shadow: 0 10px 24px var(--accent-glow);
+}
+.shadow-accent-btn {
+  box-shadow: 0 10px 24px var(--accent-glow);
 }
 .btn-outline {
   background: transparent;

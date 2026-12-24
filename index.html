@@ -22,16 +22,12 @@
             sans: ['Inter', 'sans-serif'],
             display: ['Outfit', 'sans-serif'],
           },
-          colors: {
-            accent: { DEFAULT: '#0ea5e9', hover: '#0284c7' },
-            slate: { 900: '#0f172a', 950: '#020617' },
-          },
         },
       },
     }
   </script>
 </head>
-<body class="bg-[#0a0a0a] text-slate-200 selection:bg-accent selection:text-white overflow-x-hidden font-sans antialiased">
+<body class="bg-[#0a0a0a] text-slate-200 overflow-x-hidden font-sans antialiased">
 
   <!-- Toast -->
   <div id="toast"></div>
@@ -67,8 +63,8 @@
   <section id="home" class="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
       <div class="reveal" style="--delay: 0ms">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-[var(--accent)] uppercase hero-badge">
-          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] badge-dot"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-accent uppercase hero-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent badge-dot"></span>
           <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
         </div>
         <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-tight text-white leading-[1.05] mb-6">Vincenzo Scopacasa</h1>
@@ -76,7 +72,7 @@
           <span data-it="hero.sub.it" data-en="hero.sub.en" style="display:inline">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#projects" class="btn-accent px-6 py-3 rounded-xl font-semibold shadow-lg shadow-accent/30 transition-all hover:shadow-accent/50 hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
+          <a href="#projects" class="btn-accent px-6 py-3 rounded-xl font-semibold shadow-accent-btn transition-all hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
             <span data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti</span>
             <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
           </a>
