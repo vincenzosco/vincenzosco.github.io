@@ -305,6 +305,19 @@
   setLang(currentLang);
   aggiornaContatori();
   renderSkills(currentLang);
+
+  /* ---------- Avatar automatico da GitHub ---------- */
+  fetch('https://api.github.com/users/vincenzosco')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data?.avatar_url) {
+        const url = data.avatar_url + '?size=400';
+        document.querySelectorAll('#profilePhoto, #profilePhotoAbout').forEach((img) => {
+          img.src = url;
+        });
+      }
+    })
+    .catch(() => {});
 })();
 
 function escapeHtml(str) {
