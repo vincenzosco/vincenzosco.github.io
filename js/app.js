@@ -191,7 +191,7 @@
 
   function setActiveFilter(btn) {
     filterBtns.forEach((b) => {
-      b.classList.remove('bg-accent', 'text-white', 'shadow-lg', 'shadow-accent/25');
+      b.classList.remove('bg-accent', 'text-white');
       b.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-slate-300');
     });
     btn.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-slate-300');

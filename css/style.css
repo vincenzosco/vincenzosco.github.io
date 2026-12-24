@@ -1,7 +1,6 @@
 /* =========================================
    Portfolio — Vincenzo Scopacasa
-   Redesign: opencode.ai + uiverse.io inspired
-   Clean, minimal, glassmorphism, no AI blobs
+   Clean, minimal, glassmorphism — no AI blobs
    ========================================= */
 
 :root {
@@ -9,11 +8,12 @@
   --card: rgba(255, 255, 255, 0.02);
   --card-hover: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.06);
-  --border-hover: rgba(14, 165, 233, 0.3);
+  --border-hover: rgba(14, 165, 233, 0.35);
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #0ea5e9;
-  --accent-glow: rgba(14, 165, 233, 0.4);
+  --accent-hover: #0284c7;
+  --accent-glow: rgba(14, 165, 233, 0.35);
   --radius: 0.875rem;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -27,6 +27,7 @@ body {
   color: var(--text);
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
+  margin: 0;
 }
 
 ::selection {
@@ -40,7 +41,7 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #334155; }
 
-/* Gradient border utility */
+/* Gradient border */
 .gradient-border {
   position: relative;
   border-radius: var(--radius);
@@ -51,13 +52,13 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, var(--accent), #8b5cf6 50%, #0ea5e9);
+  background: linear-gradient(135deg, var(--accent), #8b5cf6 50%, var(--accent));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: destination-out;
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--transition);
 }
 .gradient-border:hover::before {
   opacity: 1;
@@ -109,9 +110,26 @@ body {
   color: var(--muted);
   transition: color var(--transition);
 }
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover {
   color: var(--text);
+}
+
+/* Buttons */
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Hero */
@@ -149,14 +167,16 @@ h1 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
+  color: var(--text);
 }
 
 .hero-sub {
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   color: var(--muted);
   max-width: 42rem;
-  margin-bottom: 1.75rem;
+  margin: 0 0 1.75rem;
+  line-height: 1.6;
 }
 
 /* Profile frame */
@@ -169,6 +189,9 @@ h1 {
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .profile-frame img {
   width: 100%;
@@ -195,11 +218,13 @@ h1 {
   font-weight: 800;
   font-size: clamp(1.75rem, 2.5vw, 2.5rem);
   letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
 }
 .section-header p {
   color: var(--muted);
   font-size: 0.95rem;
+  margin: 0;
 }
 
 /* About */
@@ -211,6 +236,9 @@ h1 {
   background: #000;
   overflow: hidden;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .about-image img {
   width: 100%;
@@ -609,7 +637,6 @@ h1 {
 .form-input:focus {
   outline: none;
   border-color: var(--accent);
-  ring-color: var(--accent-glow);
 }
 .form-textarea {
   min-height: 120px;
@@ -619,7 +646,7 @@ h1 {
   width: 100%;
   padding: 1rem 1.5rem;
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, var(--accent), #0284c7);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   color: #fff;
   font-weight: 600;
   border: none;
@@ -629,7 +656,6 @@ h1 {
   font-size: 0.9rem;
 }
 .form-btn:hover {
-  background: linear-gradient(135deg, #0284c7, var(--accent));
   transform: translateY(-1px);
   box-shadow: 0 10px 24px var(--accent-glow);
 }
@@ -643,16 +669,6 @@ h1 {
   color: #22d3ee;
   margin-top: 0.5rem;
   display: none;
-}
-
-/* Reveal animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-}
-.reveal.revealed {
-  opacity: 1;
-  transform: none;
 }
 
 /* Filter buttons */
@@ -686,6 +702,34 @@ h1 {
   color: var(--text);
 }
 
+/* Toast */
+#toast {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
 /* Footer */
 footer {
   border-top: 1px solid var(--border);
@@ -713,5 +757,4 @@ footer {
 @media (max-width: 768px) {
   .about-stats { grid-template-columns: 1fr; }
   .hero { text-align: center; }
-  .hero .flex.justify-center { justify-content: center !important; }
 }

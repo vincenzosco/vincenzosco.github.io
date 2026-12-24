@@ -34,15 +34,15 @@
 <body class="bg-[#0a0a0a] text-slate-200 selection:bg-accent selection:text-white overflow-x-hidden font-sans antialiased">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-4 py-2 text-xs text-slate-300 shadow-2xl translate-y-[120px] transition-transform duration-300 pointer-events-none"></div>
+  <div id="toast"></div>
 
   <!-- Nav -->
   <nav class="navbar" id="navbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <a href="#" class="flex items-center gap-3 group nav-group" aria-label="Home">
-          <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="nav-logo" loading="eager">
-          <span class="font-display font-semibold text-white tracking-tight">Vincenzo<span class="ml-1 text-accent">Scopacasa</span></span>
+          <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="nav-logo" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+          <span class="font-display font-semibold text-white tracking-tight">Vincenzo<span class="ml-1">Scopacasa</span></span>
         </a>
 
         <div class="hidden md:flex items-center gap-6 font-medium text-sm text-slate-400">
@@ -57,7 +57,7 @@
         <div class="flex items-center gap-3">
           <button id="langBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
           <button id="themeBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
-          <button class="bg-accent hover:bg-[#0284c7] text-white px-3 py-1.5 rounded-full text-xs font-semibold transition-all shadow-lg shadow-accent/25" data-it="cta.contact" data-en="cta.contact">Contattami</button>
+          <button class="btn-accent px-3 py-1.5 rounded-full text-xs font-semibold transition-all" data-it="cta.contact" data-en="cta.contact">Contattami</button>
         </div>
       </div>
     </div>
@@ -67,8 +67,8 @@
   <section id="home" class="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
       <div class="reveal" style="--delay: 0ms">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-accent uppercase hero-badge">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent badge-dot"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-[var(--accent)] uppercase hero-badge">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] badge-dot"></span>
           <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
         </div>
         <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-tight text-white leading-[1.05] mb-6">Vincenzo Scopacasa</h1>
@@ -76,18 +76,18 @@
           <span data-it="hero.sub.it" data-en="hero.sub.en" style="display:inline">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#projects" class="group relative px-6 py-3 bg-accent hover:bg-[#0284c7] text-white rounded-xl font-semibold shadow-lg shadow-accent/30 transition-all hover:shadow-accent/50 hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
+          <a href="#projects" class="btn-accent px-6 py-3 rounded-xl font-semibold shadow-lg shadow-accent/30 transition-all hover:shadow-accent/50 hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
             <span data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti</span>
             <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
           </a>
-          <a href="#contact" class="px-6 py-3 rounded-full font-semibold border border-white/10 hover:border-accent/60 hover:text-accent transition-all flex items-center justify-center gap-2 hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
+          <a href="#contact" class="btn-outline px-6 py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
         </div>
       </div>
 
       <div class="flex justify-center reveal" style="--delay: 100ms">
         <div class="profile-frame relative">
           <div class="profile-glow"></div>
-          <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="relative z-10" loading="eager">
+          <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="relative z-10" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 relative reveal" style="--delay: 0ms">
           <div class="about-image">
-            <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager">
+            <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
           </div>
         </div>
         <div class="lg:col-span-6 reveal" style="--delay: 100ms">
@@ -127,7 +127,7 @@
   <section id="skills" class="py-24 bg-[#0f172a] border-y border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="section-header reveal" style="--delay: 0ms">
-        <h2 class="" id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
+        <h2 id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
         <p id="skillsSub" data-it="skills.sub" data-en="skills.sub"></p>
       </div>
 
@@ -170,7 +170,7 @@
   <section id="experience" class="py-24 bg-[#0f172a] border-y border-white/5">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="section-header reveal" style="--delay: 0ms">
-        <h2 class="" id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
+        <h2 id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
         <p id="expSub" data-it="exp.sub" data-en="exp.sub"></p>
       </div>
       <div class="timeline reveal" id="timeline" style="--delay: 100ms"></div>
@@ -235,7 +235,7 @@
   <footer class="py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-3">
-        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="footer-brand" loading="eager">
+        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="footer-brand" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
         <span class="font-display font-semibold text-white">Vincenzo Scopacasa</span>
       </div>
       <p class="text-xs text-slate-500" id="footerText" data-it="footer.text" data-en="footer.text">Sviluppatore mobile e full stack. Realizzato con</p>
