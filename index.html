@@ -4,40 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vincenzo Scopacasa — Mobile &amp; Full Stack Developer</title>
-  <meta name="description" content="Vincenzo Scopacasa, sviluppatore mobile e full stack italiano, specializzato in sviluppo app mobile. Portfolio bilingue italiano/inglese.">
+  <meta name="description" content="Vincenzo Scopacasa, sviluppatore mobile e full stack italiano. Portfolio bilingue italiano/inglese.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="css/style.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
 </head>
-<body class="bg-[#000000] text-white overflow-x-hidden font-sans antialiased">
+<body>
 
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Nav -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Navigazione principale">
     <div class="nav-inner">
       <a href="#" class="nav-logo" aria-label="Home">
-        <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+        <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" width="32" height="32">
         <span>Vincenzo<span class="text-accent">Scopacasa</span></span>
       </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Apri menu"><span></span><span></span><span></span></button>
       <div class="nav-links" id="navLinks">
         <a href="#home" class="nav-link" data-it="nav.home" data-en="nav.home">Home</a>
         <a href="#about" class="nav-link" data-it="nav.about" data-en="nav.about">Chi sono</a>
@@ -48,8 +32,10 @@
       </div>
       <div class="nav-actions">
         <button id="langBtn" class="icon-btn" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
-        <button id="themeBtn" class="icon-btn" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
-        <button class="btn-accent" data-it="cta.contact" data-en="cta.contact">Contattami</button>
+        <button id="themeBtn" class="icon-btn" title="Cambia tema" aria-label="Tema"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/><path d="M12 5c-3.86 0-7 3.14-7 7s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm0 2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-4c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 14c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM5.83 14.24a3 3 0 10-4.24 4.24l1.41 1.41a3 3 0 004.24-4.24zm12.73-1.41a3 3 0 10-4.24 4.24l1.41 1.41a3 3 0 004.24-4.24zM10.7 16.34l-1.42-1.42a3 3 0 10-4.24 4.24l1.42 1.42a3 3 0 004.24-4.24zM18.46 5.83l-1.42 1.42a3 3 0 104.24 4.24l1.42-1.42a3 3 0 10-4.24-4.24z"/></svg>
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" style="display:none"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 14c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm0-12c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm5.66 7.66l-1.41 1.41a3 3 0 104.24 4.24l1.41-1.41a3 3 0 10-4.24-4.24zM7.34 7.34l-1.41 1.41a3 3 0 104.24 4.24l1.41-1.41a3 3 0 10-4.24-4.24zM16.17 12.7l1.41 1.41a3 3 0 10-4.24 4.24l-1.41-1.41a3 3 0 004.24-4.24zM5.83 17.07l1.41-1.41a3 3 0 00-4.24-4.24l-1.41 1.41c-1.17 1.17-1.17 3.07 0 4.24 0.59 0.59 1.36 0.88 2.12 0.88s1.53-0.29 2.12-0.88zM19.37 3.07l1.41 1.41c0.59 0.59 1.36 0.88 2.12 0.88s1.53-0.29 2.12-0.88a3 3 0 10-4.24-4.24l-1.41 1.41zM12 21a9 9 0 110-18 9 9 0 010 18z"/></svg>
+        </button>
+        <a href="#contact" class="btn-accent" data-it="cta.contact" data-en="cta.contact">Contattami</a>
       </div>
     </div>
   </nav>
@@ -57,24 +43,20 @@
   <!-- Hero -->
   <section id="home" class="hero">
     <div class="container">
-      <div class="hero-grid reveal" style="--delay: 0ms">
-        <div>
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
-          </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
           <h1>Vincenzo Scopacasa</h1>
           <p class="hero-sub" id="heroSub">
             <span data-it="hero.sub.it" data-en="hero.sub.en">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
           </p>
           <div class="hero-cta-group">
-            <a href="#projects" class="btn-accent hero-cta" data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti<i class="fas fa-arrow-right ml-2"></i></a>
+            <a href="#projects" class="btn-accent hero-cta" data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></a>
             <a href="#contact" class="btn-outline hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
           </div>
         </div>
-        <div class="flex justify-center reveal" style="--delay: 100ms">
+        <div class="hero-image">
           <div class="profile-frame">
-            <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+            <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" width="360" height="360">
           </div>
         </div>
       </div>
@@ -84,25 +66,23 @@
   <!-- About -->
   <section id="about" class="section">
     <div class="container">
-      <div class="section-header reveal" style="--delay: 0ms">
+      <div class="section-header reveal">
         <h2 id="aboutTitle" data-it="about.title" data-en="about.title">Chi sono</h2>
       </div>
-      <div class="about-grid reveal" style="--delay: 100ms">
-        <div>
-          <div class="about-image">
-            <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
-          </div>
+      <div class="about-grid reveal">
+        <div class="about-image">
+          <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="lazy" width="400" height="400">
         </div>
-        <div class="flex flex-col">
-          <p class="text-lg text-slate-400 leading-relaxed mb-6" id="aboutText1" data-it="about.text1" data-en="about.text1"></p>
-          <p class="text-lg text-slate-400 leading-relaxed mb-10" id="aboutText2" data-it="about.text2" data-en="about.text2"></p>
+        <div class="about-copy">
+          <p class="about-text" id="aboutText1" data-it="about.text1" data-en="about.text1"></p>
+          <p class="about-text" id="aboutText2" data-it="about.text2" data-en="about.text2"></p>
           <div class="about-stats">
             <div class="stat">
-              <div id="aboutYears" class="stat-number" data-it="about.years" data-en="about.years">1</div>
+              <div class="stat-number" id="aboutYears" data-it="about.years" data-en="about.years">1</div>
               <div class="stat-label" data-it="about.yearsLabel" data-en="about.yearsLabel">anno di esperienza</div>
             </div>
             <div class="stat">
-              <div id="aboutApps" class="stat-number" data-it="about.apps" data-en="about.apps">2</div>
+              <div class="stat-number" id="aboutApps" data-it="about.apps" data-en="about.apps">2</div>
               <div class="stat-label" data-it="about.appsLabel" data-en="about.appsLabel">app pubblicate</div>
             </div>
           </div>
@@ -112,21 +92,21 @@
   </section>
 
   <!-- Skills -->
-  <section id="skills" class="section bg-[#0a0a0a]">
+  <section id="skills" class="section bg-alt">
     <div class="container">
-      <div class="section-header reveal" style="--delay: 0ms">
+      <div class="section-header reveal">
         <h2 id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
       </div>
       <div class="skills-grid">
-        <div class="skill-group reveal" style="--delay: 0ms">
+        <div class="skill-group reveal">
           <h3 id="skillsMobile" data-it="skills.mobile" data-en="skills.mobile">Mobile</h3>
-          <div class="skill-bar-wrap" id="skillsMobileList"></div>
+          <div class="skill-list" id="skillsMobileList"></div>
         </div>
-        <div class="skill-group reveal" style="--delay: 100ms">
+        <div class="skill-group reveal">
           <h3 id="skillsFullstack" data-it="skills.fullstack" data-en="skills.fullstack">Full Stack</h3>
-          <div class="skill-bar-wrap" id="skillsFullstackList"></div>
+          <div class="skill-list" id="skillsFullstackList"></div>
         </div>
-        <div class="skill-group reveal" style="--delay: 200ms">
+        <div class="skill-group reveal">
           <h3 id="skillsTools" data-it="skills.tools" data-en="skills.tools">Tool</h3>
           <div class="tool-pills" id="skillsToolsList"></div>
         </div>
@@ -137,27 +117,28 @@
   <!-- Projects -->
   <section id="projects" class="section">
     <div class="container">
-      <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
-        <div class="reveal" style="--delay: 0ms">
+      <div class="section-tools reveal">
+        <div>
           <h2 id="projectsTitle" data-it="projects.title" data-en="projects.title">Progetti</h2>
+          <p id="projectsSub" data-it="projects.sub.it" data-en="projects.sub.en"></p>
         </div>
-        <div class="filter-group reveal" style="--delay: 100ms">
+        <div class="filter-group">
           <button class="filter-btn active" data-filter="all" data-it="filter.all" data-en="filter.all">Tutti</button>
           <button class="filter-btn" data-filter="mobile" data-it="filter.mobile" data-en="filter.mobile">Mobile</button>
           <button class="filter-btn" data-filter="web" data-it="filter.web" data-en="filter.web">Web</button>
         </div>
       </div>
-      <div class="project-grid reveal" id="projectsGrid" style="--delay: 200ms"></div>
+      <div class="project-grid" id="projectsGrid"></div>
     </div>
   </section>
 
   <!-- Experience -->
-  <section id="experience" class="section bg-[#0a0a0a]">
+  <section id="experience" class="section bg-alt">
     <div class="container">
-      <div class="section-header reveal" style="--delay: 0ms">
+      <div class="section-header reveal">
         <h2 id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
       </div>
-      <div class="timeline reveal" id="timeline" style="--delay: 100ms"></div>
+      <div class="timeline reveal" id="timeline"></div>
     </div>
   </section>
 
@@ -165,33 +146,33 @@
   <section id="contact" class="section">
     <div class="container">
       <div class="contact-grid">
-        <div class="reveal" style="--delay: 0ms">
-          <div class="contact-card">
-            <h2 id="contactTitle" data-it="contact.title" data-en="contact.title">Contattami</h2>
-            <p class="text-slate-400 mb-6" id="contactText" data-it="contact.text" data-en="contact.text"></p>
-            <div class="space-y-3">
-              <a href="mailto:scopacasa.vincenzo@proton.me" class="contact-item" id="contactEmailLink">
-                <i class="fas fa-envelope"></i>
-                <div>
-                  <div class="contact-item__label" id="contactEmailLabel" data-it="contact.email" data-en="contact.email">Email</div>
-                  <div class="contact-item__value" id="contactEmailVal" data-it="contact.emailVal" data-en="contact.emailVal">scopacasa.vincenzo@proton.me</div>
-                </div>
-              </a>
-              <a href="https://github.com/vincenzosco" target="_blank" rel="noopener" class="contact-item" id="contactGitHubLink">
-                <i class="fab fa-github"></i>
-                <div>
-                  <div class="contact-item__label" id="contactGitHubLabel" data-it="contact.github" data-en="contact.github">GitHub</div>
-                  <div class="contact-item__value">github.com/vincenzosco</div>
-                </div>
-              </a>
-            </div>
-            <div class="social-links">
-              <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
-            </div>
+        <div class="contact-card reveal">
+          <h2 id="contactTitle" data-it="contact.title" data-en="contact.title">Contattami</h2>
+          <p class="contact-text" id="contactText" data-it="contact.text" data-en="contact.text"></p>
+          <div class="contact-links">
+            <a href="mailto:scopacasa.vincenzo@proton.me" class="contact-item" id="contactEmailLink">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6c0-1.1-0.9-2-2-2H4c-1.1 0-2 0.9-2 2v12c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2V6zm-2 0L8 13.41 2.59 8 1 10.59 8 17.17l7-3.83 7 3.83 5.41-6.58L20 6z"/></svg>
+              <div>
+                <div class="contact-item__label" id="contactEmailLabel" data-it="contact.email" data-en="contact.email">Email</div>
+                <div class="contact-item__value" id="contactEmailVal" data-it="contact.emailVal" data-en="contact.emailVal">scopacasa.vincenzo@proton.me</div>
+              </div>
+            </a>
+            <a href="https://github.com/vincenzosco" target="_blank" rel="noopener" class="contact-item" id="contactGitHubLink">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.675 1.126c-3.076 0-5.583 2.473-5.583 5.525 0 2.388 1.482 4.415 3.537 5.247.25.05.347-.129.347-.287v-1.223c-1.438.312-1.742-.65-1.742-.65-0.235-0.596-0.572-1.505-0.572-1.505-0.467-0.319-1.14-0.404-1.14-0.404-0.927-0.634 0.071-0.621 0.071-0.621 1.038 0.073 1.584 1.066 1.584 1.066 0.887 1.585 2.423 1.128 3.018 0.864 0.095-0.674 0.367-1.132 0.66-1.394-1.142-0.128-2.348-0.571-1.939-1.134-0.101-0.555 0.458-0.934 0.831-1.148-2.73-0.31-5.602-1.362-5.602-6.068 0-1.34 0.478-2.438 1.264-3.297-0.126-0.309-0.54-1.548 0.116-3.227 0 0 1.028-0.33 3.37 1.262a11.47 11.47 0 0 1 3.057-0.413c1.042 0 2.085 0.141 3.09 0.412 2.343-1.592 3.37-1.262 3.37-1.262 0.656 1.679 0.242 2.918 0.116 3.227 0.786 0.859 1.264 1.957 1.264 3.297 0 4.707-2.871 5.758-5.618 6.055 0.442 0.382 0.832 1.074 0.832 2.152v2.523c0 0.16 0.097 0.339 0.348 0.287 2.055-0.832 3.537-2.859 3.537-5.247 0-3.052-2.507-5.525-5.583-5.525z"/></svg>
+              <div>
+                <div class="contact-item__label" id="contactGitHubLabel" data-it="contact.github" data-en="contact.github">GitHub</div>
+                <div class="contact-item__value">github.com/vincenzosco</div>
+              </div>
+            </a>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/vincenzosco" target="_blank" rel="noopener" class="social-link" title="GitHub" aria-label="GitHub">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.675 1.126c-3.076 0-5.583 2.473-5.583 5.525 0 2.388 1.482 4.415 3.537 5.247.25.05.347-.129.347-.287v-1.223c-1.438.312-1.742-.65-1.742-.65-0.235-0.596-0.572-1.505-0.572-1.505-0.467-0.319-1.14-0.404-1.14-0.404-0.927-0.634 0.071-0.621 0.071-0.621 1.038 0.073 1.584 1.066 1.584 1.066 0.887 1.585 2.423 1.128 3.018 0.864 0.095-0.674 0.367-1.132 0.66-1.394-1.142-0.128-2.348-0.571-1.939-1.134-0.101-0.555 0.458-0.934 0.831-1.148-2.73-0.31-5.602-1.362-5.602-6.068 0-1.34 0.478-2.438 1.264-3.297-0.126-0.309-0.54-1.548 0.116-3.227 0 0 1.028-0.33 3.37 1.262a11.47 11.47 0 0 1 3.057-0.413c1.042 0 2.085 0.141 3.09 0.412 2.343-1.592 3.37-1.262 3.37-1.262 0.656 1.679 0.242 2.918 0.116 3.227 0.786 0.859 1.264 1.957 1.264 3.297 0 4.707-2.871 5.758-5.618 6.055 0.442 0.382 0.832 1.074 0.832 2.152v2.523c0 0.16 0.097 0.339 0.348 0.287 2.055-0.832 3.537-2.859 3.537-5.247 0-3.052-2.507-5.525-5.583-5.525z"/></svg>
+            </a>
           </div>
         </div>
-        <div class="reveal" style="--delay: 100ms">
-          <form id="contactForm" class="space-y-4">
+        <div class="contact-form reveal">
+          <form id="contactForm" novalidate>
             <div class="form-group">
               <label class="form-label" id="contactFormName" data-it="form.name" data-en="form.name">Nome</label>
               <input type="text" required class="form-input" placeholder="Mario Rossi">
@@ -208,8 +189,8 @@
               <label class="form-label" id="contactFormMessage" data-it="form.message" data-en="form.message">Messaggio</label>
               <textarea rows="5" class="form-input form-textarea" placeholder="Raccontami della tua idea..."></textarea>
             </div>
-            <button type="submit" class="form-btn" id="formBtn" data-it="form.send" data-en="form.send">Invia messaggio</button>
-            <p id="formMsg" class="form-msg"></p>
+            <button type="submit" class="btn-accent form-btn" id="formBtn" data-it="form.send" data-en="form.send">Invia messaggio</button>
+            <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -219,11 +200,11 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" width="24" height="24">
         <span>Vincenzo<span class="text-accent">Scopacasa</span></span>
       </div>
       <p class="footer-text" id="footerText" data-it="footer.text" data-en="footer.text">Sviluppatore mobile e full stack. Realizzato con</p>
-      <div class="footer-lang" id="footerLang"><span class="text-rose-500">❤️</span> <span>🇮🇹</span></div>
+      <div class="footer-lang" id="footerLang"><span class="text-accent" aria-hidden="true">❤️</span> <span>🇮🇹</span></div>
     </div>
   </footer>
 
