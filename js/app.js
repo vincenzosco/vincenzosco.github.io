@@ -39,9 +39,9 @@
     localStorage.setItem(STORAGE_LANG, lang);
     htmlEl.setAttribute('lang', lang);
 
-    const sel = lang === 'it' ? '[data-it]' : '[data-en]';
-    document.querySelectorAll(sel).forEach((el) => {
-      const k = el.getAttribute(sel);
+    const attr = lang === 'it' ? 'data-it' : 'data-en';
+    document.querySelectorAll('[' + attr + ']').forEach((el) => {
+      const k = el.getAttribute(attr);
       el.textContent = t(k);
     });
 
@@ -55,14 +55,17 @@
       langBtn.querySelector('span').textContent = currentLang.toUpperCase();
       langBtn.setAttribute('aria-pressed', currentLang === 'it' ? 'false' : 'true');
     }
-    showToast(currentLang === 'it' ? 'Italiano' : 'English');
 
     renderTimeline(currentLang);
     renderSkills(currentLang);
     renderProjects(currentFilter, currentLang);
   }
 
-  if (langBtn) langBtn.addEventListener('click', () => setLang(currentLang === 'it' ? 'en' : 'it'));
+  if (langBtn) langBtn.addEventListener('click', () => {
+    const next = currentLang === 'it' ? 'en' : 'it';
+    setLang(next);
+    showToast(next === 'it' ? 'Italiano' : 'English');
+  });
 
   /* ---------- Tema ---------- */
   const themeBtn = document.getElementById('themeBtn');
@@ -96,9 +99,9 @@
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
-    toast.style.transform = 'translateX(-50%) translateY(0)';
+    toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(120px)'; }, 2200);
+    toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2200);
   }
 
   /* ---------- Navbar scroll ---------- */
@@ -159,14 +162,13 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const bar = entry.target;
-          const pct = bar.getAttribute('data-pct');
-          bar.style.width = pct;
-          observer.unobserve(bar);
+          const bar = entry.target.querySelector('.skill-fill');
+          if (bar) bar.style.width = bar.getAttribute('data-pct');
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.4 });
-    document.querySelectorAll('.skill-fill').forEach((bar) => observer.observe(bar));
+    document.querySelectorAll('.skill-track').forEach((track) => observer.observe(track));
   }
 
   /* ---------- Progetti ---------- */
