@@ -7,7 +7,7 @@
   <meta name="description" content="Vincenzo Scopacasa, sviluppatore mobile e full stack italiano, specializzato in sviluppo app mobile. Portfolio bilingue italiano/inglese.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -27,91 +27,82 @@
     }
   </script>
 </head>
-<body class="bg-[#0a0a0a] text-slate-200 overflow-x-hidden font-sans antialiased">
+<body class="bg-[#000000] text-white overflow-x-hidden font-sans antialiased">
 
-  <!-- Toast -->
   <div id="toast"></div>
 
-  <!-- Nav -->
   <nav class="navbar" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="#" class="flex items-center gap-3 group nav-group" aria-label="Home">
-          <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="nav-logo" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
-          <span class="font-display font-semibold text-white tracking-tight">Vincenzo<span class="ml-1">Scopacasa</span></span>
-        </a>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Home">
+        <img id="navLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+        <span>Vincenzo<span style="color:var(--accent)">Scopacasa</span></span>
+      </a>
 
-        <div class="hidden md:flex items-center gap-6 font-medium text-sm text-slate-400">
-          <a href="#home" class="nav-link text-white hover:text-accent transition-colors" data-it="nav.home" data-en="nav.home">Home</a>
-          <a href="#about" class="nav-link hover:text-accent transition-colors" data-it="nav.about" data-en="nav.about">Chi sono</a>
-          <a href="#skills" class="nav-link hover:text-accent transition-colors" data-it="nav.skills" data-en="nav.skills">Competenze</a>
-          <a href="#projects" class="nav-link hover:text-accent transition-colors" data-it="nav.projects" data-en="nav.projects">Progetti</a>
-          <a href="#experience" class="nav-link hover:text-accent transition-colors" data-it="nav.experience" data-en="nav.experience">Esperienza</a>
-          <a href="#contact" class="nav-link hover:text-accent transition-colors" data-it="nav.contact" data-en="nav.contact">Contatti</a>
-        </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link" data-it="nav.home" data-en="nav.home">Home</a>
+        <a href="#about" class="nav-link" data-it="nav.about" data-en="nav.about">Chi sono</a>
+        <a href="#skills" class="nav-link" data-it="nav.skills" data-en="nav.skills">Competenze</a>
+        <a href="#projects" class="nav-link" data-it="nav.projects" data-en="nav.projects">Progetti</a>
+        <a href="#experience" class="nav-link" data-it="nav.experience" data-en="nav.experience">Esperienza</a>
+        <a href="#contact" class="nav-link" data-it="nav.contact" data-en="nav.contact">Contatti</a>
+      </div>
 
-        <div class="flex items-center gap-3">
-          <button id="langBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
-          <button id="themeBtn" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-all" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
-          <button class="btn-accent px-3 py-1.5 rounded-full text-xs font-semibold transition-all" data-it="cta.contact" data-en="cta.contact">Contattami</button>
-        </div>
+      <div class="nav-actions">
+        <button id="langBtn" title="Cambia lingua" aria-pressed="false"><span class="font-mono">IT</span></button>
+        <button id="themeBtn" title="Cambia tema" aria-label="Tema"><i class="fas fa-moon text-sm"></i></button>
+        <button class="btn-accent" data-it="cta.contact" data-en="cta.contact">Contattami</button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section id="home" class="relative min-h-[90vh] flex items-center justify-center pt-16 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-      <div class="reveal" style="--delay: 0ms">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8 text-xs font-semibold tracking-wider text-accent uppercase hero-badge">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent badge-dot"></span>
-          <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-grid reveal" style="--delay: 0ms">
+        <div>
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span id="heroBadge" data-it="hero.badge" data-en="hero.badge">Disponibile per nuovi progetti</span>
+          </div>
+          <h1>Vincenzo Scopacasa</h1>
+          <p class="hero-sub" id="heroSub">
+            <span data-it="hero.sub.it" data-en="hero.sub.en">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
+          </p>
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn-accent hero-cta" data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti<i class="fas fa-arrow-right ml-2"></i></a>
+            <a href="#contact" class="btn-outline hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
+          </div>
         </div>
-        <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-tight text-white leading-[1.05] mb-6">Vincenzo Scopacasa</h1>
-        <p class="hero-sub text-lg md:text-xl text-slate-400 mb-10 max-w-lg leading-relaxed" id="heroSub">
-          <span data-it="hero.sub.it" data-en="hero.sub.en" style="display:inline">Sviluppo app mobile e prodotti digitali. Trasformo idee in esperienze che le persone usano davvero.</span>
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="#projects" class="btn-accent px-6 py-3 rounded-xl font-semibold shadow-accent-btn transition-all hover:-translate-y-1 flex items-center justify-center gap-2 hero-cta">
-            <span data-it="hero.cta1" data-en="hero.cta1">Vedi i progetti</span>
-            <i class="fas fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-          </a>
-          <a href="#contact" class="btn-outline px-6 py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 hero-cta" data-it="hero.cta2" data-en="hero.cta2">Scrivimi</a>
-        </div>
-      </div>
-
-      <div class="flex justify-center reveal" style="--delay: 100ms">
-        <div class="profile-frame relative">
-          <div class="profile-glow"></div>
-          <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="relative z-10" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+        <div class="flex justify-center reveal" style="--delay: 100ms">
+          <div class="profile-frame">
+            <img id="profilePhoto" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="py-24 border-y border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 relative reveal" style="--delay: 0ms">
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal" style="--delay: 0ms">
+        <h2 id="aboutTitle" data-it="about.title" data-en="about.title">Chi sono</h2>
+      </div>
+      <div class="about-grid reveal" style="--delay: 100ms">
+        <div>
           <div class="about-image">
             <img id="profilePhotoAbout" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
           </div>
         </div>
-        <div class="lg:col-span-6 reveal" style="--delay: 100ms">
-          <div class="flex flex-col lg:pl-12">
-            <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-6 tracking-tight" id="aboutTitle" data-it="about.title" data-en="about.title">Chi sono</h2>
-            <p class="text-slate-400 text-lg leading-relaxed mb-6" id="aboutText1" data-it="about.text1" data-en="about.text1"></p>
-            <p class="text-slate-400 text-lg leading-relaxed mb-10" id="aboutText2" data-it="about.text2" data-en="about.text2"></p>
-            <div class="about-stats">
-              <div class="stat-card">
-                <div id="aboutYears" class="stat-number" data-it="about.years" data-en="about.years">1</div>
-                <div class="stat-label" data-it="about.yearsLabel" data-en="about.yearsLabel">anno di esperienza</div>
-              </div>
-              <div class="stat-card">
-                <div id="aboutApps" class="stat-number" data-it="about.apps" data-en="about.apps">2</div>
-                <div class="stat-label" data-it="about.appsLabel" data-en="about.appsLabel">app pubblicate</div>
-              </div>
+        <div class="flex flex-col">
+          <p class="text-lg text-slate-400 leading-relaxed mb-6" id="aboutText1" data-it="about.text1" data-en="about.text1"></p>
+          <p class="text-lg text-slate-400 leading-relaxed mb-10" id="aboutText2" data-it="about.text2" data-en="about.text2"></p>
+          <div class="about-stats">
+            <div class="stat">
+              <div id="aboutYears" class="stat-number" data-it="about.years" data-en="about.years">1</div>
+              <div class="stat-label" data-it="about.yearsLabel" data-en="about.yearsLabel">anno di esperienza</div>
+            </div>
+            <div class="stat">
+              <div id="aboutApps" class="stat-number" data-it="about.apps" data-en="about.apps">2</div>
+              <div class="stat-label" data-it="about.appsLabel" data-en="about.appsLabel">app pubblicate</div>
             </div>
           </div>
         </div>
@@ -119,68 +110,60 @@
     </div>
   </section>
 
-  <!-- Skills -->
-  <section id="skills" class="py-24 bg-[#0f172a] border-y border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="skills" class="section bg-[#0a0a0a]">
+    <div class="container">
       <div class="section-header reveal" style="--delay: 0ms">
         <h2 id="skillsTitle" data-it="skills.title" data-en="skills.title">Competenze</h2>
-        <p id="skillsSub" data-it="skills.sub" data-en="skills.sub"></p>
       </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="reveal" style="--delay: 0ms">
-          <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsMobile" data-it="skills.mobile" data-en="skills.mobile">Mobile</h3>
-          <div class="space-y-5" id="skillsMobileList"></div>
+      <div class="skills-grid">
+        <div class="skill-group reveal" style="--delay: 0ms">
+          <h3 id="skillsMobile" data-it="skills.mobile" data-en="skills.mobile">Mobile</h3>
+          <div class="skill-bar-wrap" id="skillsMobileList"></div>
         </div>
-        <div class="reveal" style="--delay: 100ms">
-          <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsFullstack" data-it="skills.fullstack" data-en="skills.fullstack">Full Stack</h3>
-          <div class="space-y-5" id="skillsFullstackList"></div>
+        <div class="skill-group reveal" style="--delay: 100ms">
+          <h3 id="skillsFullstack" data-it="skills.fullstack" data-en="skills.fullstack">Full Stack</h3>
+          <div class="skill-bar-wrap" id="skillsFullstackList"></div>
         </div>
-        <div class="reveal" style="--delay: 200ms">
-          <h3 class="text-xl font-display font-bold text-white mb-6" id="skillsTools" data-it="skills.tools" data-en="skills.tools">Tool</h3>
+        <div class="skill-group reveal" style="--delay: 200ms">
+          <h3 id="skillsTools" data-it="skills.tools" data-en="skills.tools">Tool</h3>
           <div class="tool-pills" id="skillsToolsList"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section id="projects" class="py-24 border-y border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
         <div class="reveal" style="--delay: 0ms">
-          <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-2 tracking-tight" id="projectsTitle" data-it="projects.title" data-en="projects.title">Progetti</h2>
-          <p class="text-slate-400" id="projectsSub" data-it="projects.sub" data-en="projects.sub"></p>
+          <h2 id="projectsTitle" data-it="projects.title" data-en="projects.title">Progetti</h2>
         </div>
         <div class="filter-group reveal" style="--delay: 100ms">
-          <button class="filter-btn active px-4 py-1.5 rounded-full bg-accent text-white text-xs font-semibold transition-all" data-filter="all" data-it="filter.all" data-en="filter.all">Tutti</button>
-          <button class="filter-btn px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="mobile" data-it="filter.mobile" data-en="filter.mobile">Mobile</button>
-          <button class="filter-btn px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:text-white transition-all" data-filter="web" data-it="filter.web" data-en="filter.web">Web</button>
+          <button class="filter-btn active" data-filter="all" data-it="filter.all" data-en="filter.all">Tutti</button>
+          <button class="filter-btn" data-filter="mobile" data-it="filter.mobile" data-en="filter.mobile">Mobile</button>
+          <button class="filter-btn" data-filter="web" data-it="filter.web" data-en="filter.web">Web</button>
         </div>
       </div>
       <div class="project-grid reveal" id="projectsGrid" style="--delay: 200ms"></div>
     </div>
   </section>
 
-  <!-- Experience -->
-  <section id="experience" class="py-24 bg-[#0f172a] border-y border-white/5">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="experience" class="section bg-[#0a0a0a]">
+    <div class="container">
       <div class="section-header reveal" style="--delay: 0ms">
         <h2 id="expTitle" data-it="exp.title" data-en="exp.title">Esperienza</h2>
-        <p id="expSub" data-it="exp.sub" data-en="exp.sub"></p>
       </div>
       <div class="timeline reveal" id="timeline" style="--delay: 100ms"></div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-start">
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-grid">
         <div class="reveal" style="--delay: 0ms">
           <div class="contact-card">
-            <h2 class="text-2xl font-display font-bold text-white mb-6" id="contactTitle" data-it="contact.title" data-en="contact.title">Contattami</h2>
-            <p class="text-slate-400 mb-8 leading-relaxed" id="contactText" data-it="contact.text" data-en="contact.text"></p>
+            <h2 id="contactTitle" data-it="contact.title" data-en="contact.title">Contattami</h2>
+            <p class="text-slate-400 mb-6" id="contactText" data-it="contact.text" data-en="contact.text"></p>
             <div class="space-y-3">
               <a href="mailto:scopacasa.vincenzo@proton.me" class="contact-item" id="contactEmailLink">
                 <i class="fas fa-envelope"></i>
@@ -228,14 +211,14 @@
     </div>
   </section>
 
-  <footer class="py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div class="flex items-center gap-3">
-        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" class="footer-brand" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
-        <span class="font-display font-semibold text-white">Vincenzo Scopacasa</span>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img id="footerLogo" src="https://github.com/vincenzosco.png" alt="Vincenzo Scopacasa" loading="eager" onerror="this.src='https://ui-avatars.com/api/?name=Vincenzo+Scopacasa&background=0ea5e9&color=fff'">
+        <span>Vincenzo<span style="color:var(--accent)">Scopacasa</span></span>
       </div>
-      <p class="text-xs text-slate-500" id="footerText" data-it="footer.text" data-en="footer.text">Sviluppatore mobile e full stack. Realizzato con</p>
-      <div class="flex items-center gap-1 text-xs text-slate-500" id="footerLang"><span class="text-rose-500">❤️</span> <span>🇮🇹</span></div>
+      <p class="footer-text" id="footerText" data-it="footer.text" data-en="footer.text">Sviluppatore mobile e full stack. Realizzato con</p>
+      <div class="footer-lang" id="footerLang"><span class="text-rose-500">❤️</span> <span>🇮🇹</span></div>
     </div>
   </footer>
 
