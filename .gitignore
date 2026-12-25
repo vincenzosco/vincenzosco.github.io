@@ -19,3 +19,7 @@ npm-debug.log*
 dist/
 build/
 _out/
+
+# Prodotti della skill impeccable — non committare
+PRODUCT.md
+DESIGN.md
