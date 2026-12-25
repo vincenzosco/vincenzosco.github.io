@@ -1,10 +1,10 @@
 /* =========================================
    Portfolio app — Vincenzo Scopacasa
-   Editoriale minimale — DESIGN.md
-   Bug fix applicati (da bug-hunter audit):
-     BH-001: nessun listener duplicato sui filtri
-     BH-002: nessun ScrollTrigger duplicato (kill prima di ricreare)
-     BH-003: chiave i18n corretta (contact.emailVal in EN)
+   Editoriale minimale — semplice e bello
+   Bug fix (da bug-hunter audit):
+     BH-001: listener filtri aggiunti una sola volta
+     BH-002: ScrollTrigger kill prima di ricreare
+     BH-003: chiave i18n contact.emailVal corretta in EN
    ========================================= */
 
 (() => {
@@ -132,7 +132,7 @@
       `<span class="tool-pill">${escapeHtml(tool)}</span>`
     ).join('');
 
-    // BH-002 FIX: uccidi ScrollTrigger esistenti prima di crearne di nuovi
+    // BH-002: uccidi ScrollTrigger esistenti prima di crearne di nuovi
     ScrollTrigger.getAll().forEach(st => st.kill());
     gsap.utils.toArray('.skill-bar-fill').forEach((bar) => {
       const pct = bar.getAttribute('data-pct');
@@ -176,14 +176,12 @@
       `;
       grid.appendChild(card);
     });
-    // BH-002 FIX: uccidi ScrollTrigger esistenti prima del reveal
+    // BH-002: uccidi ScrollTrigger esistenti prima del reveal
     ScrollTrigger.getAll().forEach(st => st.kill());
     initReveals();
   }
 
   function setActiveFilter(btn) {
-    // BH-001 FIX: nessun listener duplicato — setActiveFilter non aggiunge listener,
-    // cambia solo le classi. I listener sono aggiunti una sola volta sotto.
     filterBtns.forEach((b) => {
       b.classList.remove('active');
       b.classList.remove('bg-accent');
@@ -194,7 +192,7 @@
     btn.classList.add('text-black');
   }
 
-  // BH-001 FIX: listener aggiunti UNA SOLA VOLTA, non dentro renderProjects
+  // BH-001: listener aggiunti UNA SOLA VOLTA, non dentro renderProjects
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       setActiveFilter(btn);
@@ -224,7 +222,7 @@
       `;
       tl.appendChild(el);
     });
-    // BH-002 FIX: uccidi ScrollTrigger esistenti prima del reveal
+    // BH-002: uccidi ScrollTrigger esistenti prima del reveal
     ScrollTrigger.getAll().forEach(st => st.kill());
     initReveals();
   }

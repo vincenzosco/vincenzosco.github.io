@@ -1,6 +1,6 @@
 /* =========================================
    Portfolio — Vincenzo Scopacasa
-   Editoriale minimale — DESIGN.md
+   Editoriale minimale — semplice e bello
    Nero, bianco, un accento. Nessun effetto AI.
    ========================================= */
 
@@ -11,8 +11,7 @@
   --line: #1a1a1a;
   --accent: #0ea5e9;
   --accent-hover: #0284c7;
-  --radius-sm: 0.5rem;
-  --radius-lg: 2rem;
+  --radius: 0.5rem;
   --transition: 0.2s ease;
   --max-width: 760px;
 }
@@ -274,7 +273,7 @@ h1 {
 .profile-frame {
   width: clamp(200px, 30vw, 340px);
   height: clamp(200px, 30vw, 340px);
-  border-radius: var(--radius-lg);
+  border-radius: 2rem;
   border: 1px solid var(--line);
   background: #111;
   overflow: hidden;

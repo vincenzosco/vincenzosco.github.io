@@ -11,7 +11,7 @@ const I18N = {
       label: 'Sviluppatore mobile', where: 'Italia',
       title: 'Chi sono',
       text1: { it: 'Ciao! Sono Vincenzo, sviluppatore mobile e full stack con base in Italia. La mia passione è creare app mobili che siano belle da vedere, fluide da usare e solide sotto il cofano.', en: 'Hi! I\'m Vincenzo, a mobile and full stack developer based in Italy. My passion is creating mobile apps that look great, feel smooth, and are solid under the hood.' },
-      text2: { it: 'Oltre allo sviluppo mobile, lavoro su prodotti web completi: backend, API, database e interfacce moderne. Amo curare ogni dettaglio, dall\'animazione di un bottone all\'architettura dell\'applicazione.', en: 'Beyond mobile, I build complete web products: backend, APIs, databases, and modern interfaces. I love taking care of every detail, from a button animation to the application architecture.' },
+      text2: { it: 'Oltre allo sviluppo mobile, lavoro su prodotti web completi: backend, API, database e interfacce moderne.', en: 'Beyond mobile, I build complete web products: backend, APIs, databases, and modern interfaces.' },
       years: '1', yearsLabel: 'anno di esperienza', apps: '2', appsLabel: 'app pubblicate'
     },
     skills: { title: 'Competenze', sub: { it: 'Gli strumenti che uso ogni giorno.', en: 'The tools I use every day.' }, mobile: 'Mobile', fullstack: 'Full Stack', tools: 'Tool' },
@@ -36,7 +36,7 @@ const I18N = {
       label: 'Mobile Developer', where: 'Italy',
       title: 'About me',
       text1: { it: 'Ciao! Sono Vincenzo, sviluppatore mobile e full stack con base in Italia. La mia passione è creare app mobili che siano belle da vedere, fluide da usare e solide sotto il cofano.', en: 'Hi! I\'m Vincenzo, a mobile and full stack developer based in Italy. My passion is creating mobile apps that look great, feel smooth, and are solid under the hood.' },
-      text2: { it: 'Oltre allo sviluppo mobile, lavoro su prodotti web completi: backend, API, database e interfacce moderne. Amo curare ogni dettaglio, dall\'animazione di un bottone all\'architettura dell\'applicazione.', en: 'Beyond mobile, I build complete web products: backend, APIs, databases, and modern interfaces. I love taking care of every detail, from a button animation to the application architecture.' },
+      text2: { it: 'Oltre allo sviluppo mobile, lavoro su prodotti web completi: backend, API, database e interfacce moderne.', en: 'Beyond mobile, I build complete web products: backend, APIs, databases, and modern interfaces.' },
       years: '1', yearsLabel: 'years of experience', apps: '2', appsLabel: 'apps published'
     },
     skills: { title: 'Skills', sub: { it: 'Gli strumenti che uso ogni giorno.', en: 'The tools I use every day.' }, mobile: 'Mobile', fullstack: 'Full Stack', tools: 'Tools' },
