@@ -56,6 +56,7 @@
       langBtn.setAttribute('aria-pressed', currentLang === 'it' ? 'false' : 'true');
     }
 
+    aggiornaContatori();
     renderTimeline(currentLang);
     renderSkills(currentLang);
     renderProjects(currentFilter, currentLang);
@@ -80,7 +81,7 @@
       localStorage.setItem(STORAGE_THEME, dark);
       htmlEl.setAttribute('data-theme', dark === 'true' ? 'dark' : 'light');
       updateThemeIcon();
-      showToast(dark === 'true' ? 'Tema scuro' : 'Tema chiaro');
+      showToast(t(dark === 'true' ? 'theme.dark' : 'theme.light'));
     });
   }
 
@@ -181,6 +182,11 @@
     currentFilter = filter;
     const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="projects-empty">${escapeHtml(t('projects.empty'))}</p>`;
+      return;
+    }
+
     filtered.forEach((p) => {
       const card = document.createElement('article');
       card.className = 'project-card reveal';
@@ -210,10 +216,13 @@
     filterBtns.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
   }
+  const projectCategories = new Set(PROJECTS.map((p) => p.category));
   filterBtns.forEach((btn) => {
+    const cat = btn.getAttribute('data-filter');
+    btn.style.display = cat !== 'all' && !projectCategories.has(cat) ? 'none' : '';
     btn.addEventListener('click', () => {
       setActiveFilter(btn);
-      renderProjects(btn.getAttribute('data-filter'), currentLang);
+      renderProjects(cat, currentLang);
     });
   });
   if (filterBtns.length) {
@@ -227,10 +236,11 @@
     if (!tl) return;
     tl.innerHTML = '';
     TIMELINE.forEach((item) => {
+      const date = typeof item.date === 'object' ? (item.date[lang] || item.date.it) : item.date;
       tl.innerHTML += `
         <div class="timeline-item reveal">
           <div class="timeline-content">
-            <span class="timeline-date">${escapeHtml(item.date)}</span>
+            <span class="timeline-date">${escapeHtml(date)}</span>
             <h3 class="timeline-title">${escapeHtml(item.title[lang] || item.title.it)}</h3>
             <p class="timeline-company">${escapeHtml(item.company[lang] || item.company.it)}</p>
             <p class="timeline-desc">${escapeHtml(item.desc[lang] || item.desc.it)}</p>
@@ -289,9 +299,10 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data?.avatar_url) {
-        const url = data.avatar_url + '?size=400';
+        const url = new URL(data.avatar_url);
+        url.searchParams.set('size', '400');
         document.querySelectorAll('#navLogo, #profilePhoto, #profilePhotoAbout, #footerLogo').forEach((img) => {
-          img.src = url;
+          img.src = url.toString();
         });
       }
     })
@@ -299,7 +310,5 @@
 
   /* ---------- Avvio ---------- */
   setLang(currentLang);
-  aggiornaContatori();
-  renderSkills(currentLang);
   observeReveals();
 })();

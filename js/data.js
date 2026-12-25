@@ -17,11 +17,12 @@ const I18N = {
     skills: { title: 'Competenze', sub: { it: 'Gli strumenti che uso ogni giorno.', en: 'The tools I use every day.' }, mobile: 'Mobile', fullstack: 'Full Stack', tools: 'Tool' },
     skill: { flutter: 'Flutter', swift: 'Swift / SwiftUI', kotlin: 'Kotlin / Android', node: 'Node.js', react: 'React', typescript: 'TypeScript', python: 'Python', postgres: 'PostgreSQL' },
     tool: { git: 'Git', docker: 'Docker', github: 'GitHub Actions', vscode: 'VS Code', linux: 'Linux', firebase: 'Firebase' },
-    projects: { title: 'Progetti', sub: { it: 'Alcune delle app mobile e dei prodotti web che ho realizzato.', en: 'Some of the mobile apps and web products I have built.' }, cta: { it: 'Vedi progetto', en: 'See project' } },
+    projects: { title: 'Progetti', sub: { it: 'Alcune delle app mobile e dei prodotti web che ho realizzato.', en: 'Some of the mobile apps and web products I have built.' }, cta: { it: 'Vedi progetto', en: 'See project' }, empty: 'Nessun progetto in questa categoria.' },
     filter: { all: 'Tutti', mobile: 'Mobile', web: 'Web' },
     exp: { title: 'Esperienza', sub: { it: 'Il mio percorso professionale.', en: 'My professional journey.' } },
     contact: { title: 'Contattami', text: { it: 'Hai un\'idea per un\'app mobile o un prodotto web? Scrivimi.', en: 'Have an idea for a mobile app or a web product? Write to me.' }, email: 'Email', emailVal: 'scopacasa.vincenzo@proton.me', github: 'GitHub', linkedin: 'LinkedIn', phone: 'Mobile', phoneVal: '+39 3XX XXX XXXX' },
     form: { name: 'Nome', email: 'Email', subject: 'Oggetto', message: 'Messaggio', send: 'Invia messaggio' },
+    theme: { dark: 'Tema scuro', light: 'Tema chiaro' },
     footer: { text: 'Sviluppatore mobile e full stack. Realizzato con', lang: '' }
   },
   en: {
@@ -42,11 +43,12 @@ const I18N = {
     skills: { title: 'Skills', sub: { it: 'Gli strumenti che uso ogni giorno.', en: 'The tools I use every day.' }, mobile: 'Mobile', fullstack: 'Full Stack', tools: 'Tools' },
     skill: { flutter: 'Flutter', swift: 'Swift / SwiftUI', kotlin: 'Kotlin / Android', node: 'Node.js', react: 'React', typescript: 'TypeScript', python: 'Python', postgres: 'PostgreSQL' },
     tool: { git: 'Git', docker: 'Docker', github: 'GitHub Actions', vscode: 'VS Code', linux: 'Linux', firebase: 'Firebase' },
-    projects: { title: 'Projects', sub: { it: 'Alcune delle app mobile e dei prodotti web che ho realizzato.', en: 'Some of the mobile apps and web products I have built.' }, cta: { it: 'Vedi progetto', en: 'See project' } },
+    projects: { title: 'Projects', sub: { it: 'Alcune delle app mobile e dei prodotti web che ho realizzato.', en: 'Some of the mobile apps and web products I have built.' }, cta: { it: 'Vedi progetto', en: 'See project' }, empty: 'No projects in this category.' },
     filter: { all: 'All', mobile: 'Mobile', web: 'Web' },
     exp: { title: 'Experience', sub: { it: 'Il mio percorso professionale.', en: 'My professional journey.' } },
     contact: { title: 'Contact me', text: { it: 'Hai un\'idea per un\'app mobile o un prodotto web? Scrivimi.', en: 'Have an idea for a mobile app or a web product? Write to me.' }, email: 'Email', emailVal: 'scopacasa.vincenzo@proton.me', github: 'GitHub', linkedin: 'LinkedIn', phone: 'Mobile', phoneVal: '+39 3XX XXX XXXX' },
     form: { name: 'Name', email: 'Email', subject: 'Subject', message: 'Message', send: 'Send message' },
+    theme: { dark: 'Dark theme', light: 'Light theme' },
     footer: { text: 'Mobile and full stack developer. Built with', lang: '' }
   }
 };
@@ -88,7 +90,7 @@ const PROJECTS = [
 
 const TIMELINE = [
   {
-    date: '2022 → Oggi',
+    date: { it: '2022 → Oggi', en: '2022 → Present' },
     title: { it: 'Senior Mobile Developer', en: 'Senior Mobile Developer' },
     company: { it: 'TechStudio Italia', en: 'TechStudio Italia' },
     desc: { it: 'Sviluppo e manutenzione di app mobile per clienti enterprise, architettura Flutter e React Native.', en: 'Development and maintenance of mobile apps for enterprise clients, Flutter and React Native architecture.' },
