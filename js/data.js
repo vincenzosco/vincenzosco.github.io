@@ -69,53 +69,19 @@ const SKILLS = {
 
 const PROJECTS = [
   {
-    id: 'chat-app',
+    id: 'radio-venere',
     category: 'mobile',
-    featured: true,
-    title: { it: 'ChattaNow', en: 'ChattaNow' },
-    desc: { it: 'App di messaggistica in tempo reale con chat crittografate, notifiche push e profili utente. Costruita con Flutter e Firebase.', en: 'Real-time messaging app with encrypted chats, push notifications and user profiles. Built with Flutter and Firebase.' },
-    tech: ['Flutter', 'Firebase', 'Dart'],
+    title: { it: 'RadioVenere', en: 'RadioVenere' },
+    desc: { it: '', en: '' },
+    tech: [],
     link: '#'
   },
   {
-    id: 'fitness-app',
+    id: 'stadio-radio',
     category: 'mobile',
-    featured: true,
-    title: { it: 'FitTrack', en: 'FitTrack' },
-    desc: { it: 'Tracker di allenamento e nutrizione con grafici interattivi, obiettivi personalizzati e integrazione indossabili.', en: 'Workout and nutrition tracker with interactive charts, custom goals and wearable integration.' },
-    tech: ['React Native', 'TypeScript', 'Expo'],
-    link: '#'
-  },
-  {
-    id: 'ecommerce-mobile',
-    category: 'mobile',
-    title: { it: 'ShopSwift', en: 'ShopSwift' },
-    desc: { it: 'E-commerce nativo per iOS e Android con carrello, pagamenti integrati e catalogo prodotti sincronizzato in cloud.', en: 'Native e-commerce for iOS and Android with cart, integrated payments and cloud-synced product catalog.' },
-    tech: ['Swift', 'SwiftUI', 'SwiftUI'],
-    link: '#'
-  },
-  {
-    id: 'travel-web',
-    category: 'web',
-    title: { it: 'Wanderlust', en: 'Wanderlust' },
-    desc: { it: 'Piattaforma di viaggio full stack per scoprire destinazioni, prenotare alloggi e creare itinerari personalizzati.', en: 'Full-stack travel platform to discover destinations, book stays and create custom itineraries.' },
-    tech: ['React', 'Node.js', 'PostgreSQL'],
-    link: '#'
-  },
-  {
-    id: 'dashboard',
-    category: 'web',
-    title: { it: 'Analytics Dashboard', en: 'Analytics Dashboard' },
-    desc: { it: 'Dashboard di analisi dati in tempo reale con visualizzazioni interattive, export report e autenticazione multi-ruolo.', en: 'Real-time data analytics dashboard with interactive visualizations, report export and multi-role auth.' },
-    tech: ['TypeScript', 'React', 'Python'],
-    link: '#'
-  },
-  {
-    id: 'habit-app',
-    category: 'mobile',
-    title: { it: 'Habitly', en: 'Habitly' },
-    desc: { it: 'App per costruire buone abitudini con streak, promemoria intelligenti e statistiche settimanali.', en: 'Habit-building app with streaks, smart reminders and weekly statistics.' },
-    tech: ['Kotlin', 'Android', 'Jetpack Compose'],
+    title: { it: 'StadioRadio', en: 'StadioRadio' },
+    desc: { it: '', en: '' },
+    tech: [],
     link: '#'
   }
 ];
