@@ -288,36 +288,6 @@ h1 {
 .project-link:hover { color: var(--accent-hover); }
 .project-link svg { width: 13px; height: 13px; fill: currentColor; }
 
-/* ---------- Timeline ---------- */
-.timeline { position: relative; padding-left: 24px; }
-.timeline::before {
-  content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-}
-.timeline-item { position: relative; margin-bottom: 2.5rem; }
-.timeline-item::before {
-  content: ""; position: absolute; left: -24px; top: 3px; width: 10px; height: 10px;
-  border-radius: 50%; border: 2px solid var(--accent); background: var(--bg);
-}
-.timeline-content {
-  padding: 1.25rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface);
-  transition: all var(--transition);
-}
-.timeline-item:hover .timeline-content { border-color: var(--accent); }
-.timeline-date { display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
-  letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.5rem; }
-.timeline-title {
-  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; color: var(--fg); margin: 0 0 0.25rem;
-}
-.timeline-company { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.75rem; }
-.timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin: 0 0 1rem; }
-.timeline-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.timeline-tech span {
-  font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 4px;
-  background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2); color: var(--accent);
-  text-transform: uppercase; letter-spacing: 0.05em;
-}
-
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
 @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; } }

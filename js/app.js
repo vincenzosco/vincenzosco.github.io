@@ -1,7 +1,7 @@
 /* =========================================
    Portfolio app — Vincenzo Scopacasa
    Semplice, da zero, stessi dati.
-   Vanilla JS: i18n, tema, skill, progetti, timeline, form, reveal.
+   Vanilla JS: i18n, tema, skill, progetti, contatori, form, reveal.
    ========================================= */
 
 (() => {
@@ -57,7 +57,6 @@
     }
 
     aggiornaContatori();
-    renderTimeline(currentLang);
     renderSkills(currentLang);
     renderProjects(currentFilter, currentLang);
   }
@@ -230,27 +229,6 @@
     renderProjects('all', currentLang);
   }
 
-  /* ---------- Timeline ---------- */
-  function renderTimeline(lang = currentLang) {
-    const tl = document.getElementById('timeline');
-    if (!tl) return;
-    tl.innerHTML = '';
-    TIMELINE.forEach((item) => {
-      const date = typeof item.date === 'object' ? (item.date[lang] || item.date.it) : item.date;
-      tl.innerHTML += `
-        <div class="timeline-item reveal">
-          <div class="timeline-content">
-            <span class="timeline-date">${escapeHtml(date)}</span>
-            <h3 class="timeline-title">${escapeHtml(item.title[lang] || item.title.it)}</h3>
-            <p class="timeline-company">${escapeHtml(item.company[lang] || item.company.it)}</p>
-            <p class="timeline-desc">${escapeHtml(item.desc[lang] || item.desc.it)}</p>
-            <div class="timeline-tech">${item.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>
-          </div>
-        </div>`;
-    });
-    observeReveals();
-  }
-
   /* ---------- Contatti ---------- */
   const form = document.getElementById('contactForm');
   const formMsg = document.getElementById('formMsg');
@@ -277,8 +255,12 @@
     const anni = Math.max(1, new Date().getFullYear() - annoInizio);
     const elYears = document.getElementById('aboutYears');
     const elApps = document.getElementById('aboutApps');
+    const elYearsLabel = document.getElementById('aboutYearsLabel');
     if (elYears) elYears.textContent = anni;
     if (elApps) elApps.textContent = '2';
+    if (elYearsLabel) {
+      elYearsLabel.textContent = t(anni === 1 ? 'about.yearsLabel' : 'about.yearsLabelPlural');
+    }
   }
 
   /* ---------- Reveal allo scroll ---------- */
