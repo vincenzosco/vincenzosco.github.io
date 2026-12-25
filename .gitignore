@@ -1,0 +1,21 @@
+# Bug Hunter audit artifacts — non committare
+.bug-hunter/
+
+# Impeccable skill runtime directory — locale, non committare
+.impeccable/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output (se mai aggiunto un builder)
+dist/
+build/
+_out/
