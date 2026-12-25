@@ -16,6 +16,13 @@
   --max-width: 720px;
 }
 
+[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #666666;
+  --line: #e5e5e5;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -307,7 +314,7 @@ h1 {
   transition: all var(--transition);
 }
 .contact-item:hover { border-color: var(--accent); }
-.contact-item .icon { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; }
+.contact-item .icon { width: 20px; height: 20px; fill: var(--accent); flex-shrink: 0; }
 .contact-item__label { font-size: 0.875rem; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
 .contact-item__value { font-size: 0.75rem; color: var(--muted); }
 .social-links { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
