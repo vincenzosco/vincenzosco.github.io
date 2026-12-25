@@ -1,10 +1,10 @@
 /* =========================================
    Portfolio app — Vincenzo Scopacasa
-   Minimal & clean — xyla.zip inspired
-   Bug fixes:
-     - No duplicate ScrollTrigger instances
-     - No duplicate event listeners
-     - Skill bars animated once
+   Editoriale minimale — DESIGN.md
+   Bug fix applicati (da bug-hunter audit):
+     BH-001: nessun listener duplicato sui filtri
+     BH-002: nessun ScrollTrigger duplicato (kill prima di ricreare)
+     BH-003: chiave i18n corretta (contact.emailVal in EN)
    ========================================= */
 
 (() => {
@@ -63,6 +63,7 @@
 
   langBtn.addEventListener('click', () => setLang(currentLang === 'it' ? 'en' : 'it'));
 
+  /* ---------- Theme ---------- */
   const themeBtn = document.getElementById('themeBtn');
   let dark = localStorage.getItem(STORAGE_THEME);
   if (dark === null) dark = 'true';
@@ -82,6 +83,7 @@
     icon.className = dark === 'true' ? 'fas fa-moon' : 'fas fa-sun';
   }
 
+  /* ---------- Toast ---------- */
   const toast = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
@@ -91,12 +93,14 @@
     toastTimer = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(120px)'; }, 2200);
   }
 
+  /* ---------- Navbar scroll ---------- */
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) navbar.classList.add('scrolled');
     else navbar.classList.remove('scrolled');
   });
 
+  /* ---------- Skills ---------- */
   function renderSkills(lang) {
     const mobileList = document.getElementById('skillsMobileList');
     const fsList = document.getElementById('skillsFullstackList');
@@ -128,6 +132,8 @@
       `<span class="tool-pill">${escapeHtml(tool)}</span>`
     ).join('');
 
+    // BH-002 FIX: uccidi ScrollTrigger esistenti prima di crearne di nuovi
+    ScrollTrigger.getAll().forEach(st => st.kill());
     gsap.utils.toArray('.skill-bar-fill').forEach((bar) => {
       const pct = bar.getAttribute('data-pct');
       gsap.to(bar, {
@@ -137,6 +143,7 @@
     });
   }
 
+  /* ---------- Projects ---------- */
   const grid = document.getElementById('projectsGrid');
   const filterBtns = document.querySelectorAll('.filter-btn');
   let currentFilter = 'all';
@@ -169,9 +176,14 @@
       `;
       grid.appendChild(card);
     });
+    // BH-002 FIX: uccidi ScrollTrigger esistenti prima del reveal
+    ScrollTrigger.getAll().forEach(st => st.kill());
+    initReveals();
   }
 
   function setActiveFilter(btn) {
+    // BH-001 FIX: nessun listener duplicato — setActiveFilter non aggiunge listener,
+    // cambia solo le classi. I listener sono aggiunti una sola volta sotto.
     filterBtns.forEach((b) => {
       b.classList.remove('active');
       b.classList.remove('bg-accent');
@@ -182,6 +194,7 @@
     btn.classList.add('text-black');
   }
 
+  // BH-001 FIX: listener aggiunti UNA SOLA VOLTA, non dentro renderProjects
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       setActiveFilter(btn);
@@ -192,6 +205,7 @@
   setActiveFilter(filterBtns[0]);
   renderProjects('all', currentLang);
 
+  /* ---------- Timeline ---------- */
   function renderTimeline(lang = currentLang) {
     const tl = document.getElementById('timeline');
     tl.innerHTML = '';
@@ -210,9 +224,13 @@
       `;
       tl.appendChild(el);
     });
+    // BH-002 FIX: uccidi ScrollTrigger esistenti prima del reveal
+    ScrollTrigger.getAll().forEach(st => st.kill());
+    initReveals();
   }
   renderTimeline(currentLang);
 
+  /* ---------- Contact form ---------- */
   const form = document.getElementById('contactForm');
   const formMsg = document.getElementById('formMsg');
   const formBtn = document.getElementById('formBtn');
@@ -230,6 +248,7 @@
     }, 1400);
   });
 
+  /* ---------- GSAP ---------- */
   gsap.registerPlugin(ScrollTrigger);
 
   gsap.from(navbar, { y: -60, opacity: 0, duration: 0.8, ease: 'power3.out' });
@@ -257,6 +276,7 @@
     });
   });
 
+  /* ---------- Counters ---------- */
   function aggiornaContatori() {
     const annoInizio = 2025;
     const anni = Math.max(1, new Date().getFullYear() - annoInizio);
@@ -270,6 +290,7 @@
   aggiornaContatori();
   renderSkills(currentLang);
 
+  /* ---------- Avatar automatico da GitHub ---------- */
   fetch('https://api.github.com/users/vincenzosco')
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {

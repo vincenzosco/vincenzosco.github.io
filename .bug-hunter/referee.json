@@ -1,0 +1,72 @@
+[
+  {
+    "bugId": "BH-001",
+    "verdict": "REAL_BUG",
+    "trueSeverity": "Medium",
+    "confidenceScore": 95,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Event listener moltiplicati: initFilters() invocato due volte senza rimozione dei listener preesistenti; un clic sul filtro esegue il handler N volte. Confermato da lettura diretta di js/app.js righe 98-111.",
+    "suggestedFix": "Chiamare initFilters() una sola volta, oppure rimuovere i listener precedenti con btn.removeEventListener / usare un unico delegato su #projectsGrid o un flag di inizializzazione."
+  },
+  {
+    "bugId": "BH-002",
+    "verdict": "REAL_BUG",
+    "trueSeverity": "Medium",
+    "confidenceScore": 90,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "ScrollTrigger GSAP duplicati: initAnimations() chiamato due volte (righe 198-199) senza kill dei trigger precedenti, generando reveal sovrapposti, riferimenti persi e memory leak. Confermato da lettura diretta di js/app.js.",
+    "suggestedFix": "Chiamare initAnimations() una sola volta, oppure eseguire ScrollTrigger.getAll().forEach(t => t.kill()) e gsap.killTweensOf() prima di ricreare i trigger."
+  },
+  {
+    "bugId": "BH-003",
+    "verdict": "REAL_BUG",
+    "trueSeverity": "Low",
+    "confidenceScore": 95,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Mismatch chiave i18n: data-en=\"contactEmailVal\" inesistente nel dizionario; in inglese si mostra la chiave letterale anziché l'email. Confermato da index.html riga 180 e js/data.js.",
+    "suggestedFix": "Allineare index.html riga 180 a data-en=\"contact.emailVal\" (o aggiungere la chiave contactEmailVal al dizionario en)."
+  },
+  {
+    "bugId": "BH-004",
+    "verdict": "NOT_A_BUG",
+    "trueSeverity": "Low",
+    "confidenceScore": 90,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Classe .hero-cta non definita ma ininfluente: gli elementi hanno già .btn-accent/.btn-outline che coprono pienamente lo stile. Nessun impatto visivo né regresso.",
+    "suggestedFix": "Opzionale: rimuovere .hero-cta da index.html righe 74-75 per pulizia, non è bloccante."
+  },
+  {
+    "bugId": "BH-005",
+    "verdict": "NOT_A_BUG",
+    "trueSeverity": "Low",
+    "confidenceScore": 85,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Immagine su dominio inesistente ma coperta da onerror fallback (ui-avatars) in js/app.js riga 81. Nessuna immagine rotta visibile all'utente.",
+    "suggestedFix": "Opzionale: sostituire l'URL inesistente con un placeholder valido in js/data.js."
+  },
+  {
+    "bugId": "BH-006",
+    "verdict": "NOT_A_BUG",
+    "trueSeverity": "Low",
+    "confidenceScore": 95,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Riferimento a elemento inesistente (ghostEl=null) protetto da if; addEventListener non viene mai invocato su null. Nessun errore runtime.",
+    "suggestedFix": "Opzionale: rimuovere il blocco ghostEl (codice morto) in js/app.js righe 202-204."
+  },
+  {
+    "bugId": "BH-007",
+    "verdict": "NOT_A_BUG",
+    "trueSeverity": "Low",
+    "confidenceScore": 95,
+    "confidenceLabel": "high",
+    "verificationMode": "EVIDENCE_BASED",
+    "analysisSummary": "Ternary no-op `value === key ? value : value` (riga 45): ridondante ma senza effetto funzionale. Nessun impatto.",
+    "suggestedFix": "Opzionale: semplificare in el.textContent = value in js/app.js riga 45."
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-25T06:57:25.239Z",
+  "target": "/private/var/folders/zw/qvnlq_8x0v313sck_0xcxw_r0000gn/T/opencode/vincenzosco-pages",
+  "totalFiles": 2,
+  "scannableFiles": 2,
+  "strategy": "small",
+  "modeFile": "modes/small.md",
+  "needsLoop": false,
+  "fileBudget": 2,
+  "avgLines": 153,
+  "avgTokensPerFile": 1551,
+  "estimatedTotalLines": 306,
+  "sampledFiles": 2,
+  "plannedChunkCount": 1,
+  "domains": [
+    {
+      "path": "js",
+      "tier": "MEDIUM",
+      "fileCount": 2,
+      "riskBreakdown": {
+        "critical": 0,
+        "high": 0,
+        "medium": 2,
+        "low": 0,
+        "context-only": 0
+      }
+    }
+  ],
+  "scanOrder": [
+    "js/app.js",
+    "js/data.js"
+  ],
+  "tokenEstimate": {
+    "recon": 40,
+    "perHunterChunk": 3102,
+    "totalPipeline": 3542
+  },
+  "recommendations": [
+    "Small codebase — Recon is optional, proceed directly to Hunter."
+  ],
+  "riskMap": {
+    "critical": [],
+    "high": [],
+    "medium": [
+      "js/app.js",
+      "js/data.js"
+    ],
+    "low": [],
+    "context-only": []
+  }
+}

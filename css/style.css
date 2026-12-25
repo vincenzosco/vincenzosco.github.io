@@ -1,7 +1,7 @@
 /* =========================================
    Portfolio — Vincenzo Scopacasa
-   Minimal & clean — xyla.zip inspired
-   No AI blobs, no glassmorphism, no fragile Tailwind classes
+   Editoriale minimale — DESIGN.md
+   Nero, bianco, un accento. Nessun effetto AI.
    ========================================= */
 
 :root {
@@ -10,7 +10,9 @@
   --muted: #737373;
   --line: #1a1a1a;
   --accent: #0ea5e9;
-  --radius: 0.5rem;
+  --accent-hover: #0284c7;
+  --radius-sm: 0.5rem;
+  --radius-lg: 2rem;
   --transition: 0.2s ease;
   --max-width: 760px;
 }
@@ -43,6 +45,11 @@ body {
   padding: 0 1.5rem;
 }
 
+/* Utility */
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+
+/* Navbar */
 .navbar {
   position: fixed;
   top: 0;
@@ -52,6 +59,7 @@ body {
   border-bottom: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: transform var(--transition);
 }
 .nav-inner {
@@ -105,7 +113,7 @@ body {
   align-items: center;
   gap: 0.75rem;
 }
-.nav-actions button {
+.nav-actions button.icon-btn {
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -118,8 +126,9 @@ body {
   justify-content: center;
   font-size: 0.75rem;
   transition: all var(--transition);
+  font-family: inherit;
 }
-.nav-actions button:hover {
+.nav-actions button.icon-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -135,11 +144,13 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
+  font-family: inherit;
 }
 .nav-actions .btn-accent:hover {
-  background: #14b8a6;
+  background: var(--accent-hover);
 }
 
+/* Toast */
 #toast {
   position: fixed;
   top: 1.5rem;
@@ -156,6 +167,7 @@ body {
   pointer-events: none;
 }
 
+/* Hero */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -236,7 +248,7 @@ h1 {
   font-family: inherit;
 }
 .btn-accent:hover {
-  background: #14b8a6;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 .btn-outline {
@@ -262,14 +274,14 @@ h1 {
 .profile-frame {
   width: clamp(200px, 30vw, 340px);
   height: clamp(200px, 30vw, 340px);
-  border-radius: 2rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   background: #111;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 .profile-frame img {
   width: 100%;
@@ -278,6 +290,7 @@ h1 {
   display: block;
 }
 
+/* Section */
 .section {
   padding: 5rem 0;
 }
@@ -301,6 +314,7 @@ h1 {
   margin: 0;
 }
 
+/* About */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -350,6 +364,7 @@ h1 {
   color: var(--muted);
 }
 
+/* Skills */
 .skills-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -410,6 +425,7 @@ h1 {
   color: var(--accent);
 }
 
+/* Projects */
 .filter-group {
   display: flex;
   gap: 0.5rem;
@@ -562,6 +578,7 @@ h1 {
 }
 .project-link i { font-size: 0.7rem; }
 
+/* Timeline */
 .timeline {
   position: relative;
   padding-left: 24px;
@@ -644,6 +661,7 @@ h1 {
   letter-spacing: 0.05em;
 }
 
+/* Contact */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -710,6 +728,7 @@ h1 {
   color: var(--accent);
 }
 
+/* Form */
 .form-group {
   margin-bottom: 1rem;
 }
@@ -756,7 +775,7 @@ h1 {
   font-size: 0.9rem;
 }
 .form-btn:hover {
-  background: #14b8a6;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 .form-btn:disabled {
@@ -771,6 +790,7 @@ h1 {
   display: none;
 }
 
+/* Reveal animations */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -780,6 +800,7 @@ h1 {
   transform: none;
 }
 
+/* Footer */
 footer {
   border-top: 1px solid var(--line);
   padding: 3rem 0;
