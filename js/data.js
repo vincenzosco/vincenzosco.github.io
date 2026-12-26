@@ -53,16 +53,16 @@ const I18N = {
 
 const SKILLS = {
   mobile: [
-    { name: 'Flutter', pct: 100 },
-    { name: 'Swift / SwiftUI', pct: 75 },
-    { name: 'Kotlin / Android', pct: 75 },
+    { name: 'Flutter', range: [88, 96] },
+    { name: 'Swift / SwiftUI', range: [68, 82] },
+    { name: 'Kotlin / Android', range: [64, 80] },
   ],
   fullstack: [
-    { name: 'Node.js', pct: 100 },
-    { name: 'React', pct: 30 },
-    { name: 'TypeScript', pct: 30 },
-    { name: 'Python', pct: 30 },
-    { name: 'PostgreSQL', pct: 30 },
+    { name: 'Node.js', range: [82, 94] },
+    { name: 'React', range: [56, 72] },
+    { name: 'TypeScript', range: [52, 68] },
+    { name: 'Python', range: [46, 62] },
+    { name: 'PostgreSQL', range: [42, 58] },
   ],
   tools: ['Git', 'Docker', 'GitHub Actions', 'VS Code', 'Linux', 'Firebase'],
 };

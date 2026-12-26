@@ -208,6 +208,16 @@
 
   /* ---------- Competenze ---------- */
 
+  function randomizeSkills() {
+    const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    ['mobile', 'fullstack'].forEach((group) => {
+      SKILLS[group].forEach((skill) => {
+        const range = Array.isArray(skill.range) ? skill.range : [skill.pct, skill.pct];
+        skill.pct = randomInt(Number(range[0]) || 0, Number(range[1]) || 0);
+      });
+    });
+  }
+
   function renderSkills() {
     const mobileList = document.getElementById('skillsMobileList');
     const fullstackList = document.getElementById('skillsFullstackList');
@@ -470,6 +480,7 @@
 
   /* ---------- Avvio ---------- */
 
+  randomizeSkills();
   applyTheme();
   setLang(currentLang);
   requestScrollUpdate();
