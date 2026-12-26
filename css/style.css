@@ -107,7 +107,6 @@
   --accent: #ff5c1f;
   --accent-hover: #ff7a45;
   --accent-ink: #0a0a0a;
-  --avatar-filter: grayscale(1) contrast(1.08) brightness(0.92);
   color-scheme: dark;
 }
 
@@ -122,7 +121,6 @@
   --accent: #b93c0a;
   --accent-hover: #a03308;
   --accent-ink: #ffffff;
-  --avatar-filter: grayscale(1) contrast(1.06);
   color-scheme: light;
 }
 
@@ -409,10 +407,11 @@ section[id] {
 
 .brand-mark {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 34px;
+  padding: 2px 8px 2px 2px;
   border: 1px solid var(--fg);
   font-family: var(--sans);
   font-size: 13px;
@@ -420,6 +419,15 @@ section[id] {
   line-height: 1;
   letter-spacing: -0.02em;
   transition: background-color 0.18s ease, color 0.18s ease;
+}
+.brand-mark img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+}
+.brand-vs {
+  display: inline-block;
 }
 .brand-mark::after {
   content: '';
@@ -692,9 +700,14 @@ section[id] {
 
 @media (max-width: 640px) {
   .brand-mark {
-    width: 32px;
     height: 32px;
+    padding: 2px 7px 2px 2px;
+    gap: 5px;
     font-size: 12px;
+  }
+  .brand-mark img {
+    width: 26px;
+    height: 26px;
   }
   .ctl--lang {
     padding: 0 9px;
@@ -930,7 +943,6 @@ section[id] {
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  filter: var(--avatar-filter);
 }
 
 .plate-cap {
@@ -1562,7 +1574,6 @@ section[id] {
   height: 28px;
   border: 1px solid var(--line-strong);
   object-fit: cover;
-  filter: var(--avatar-filter);
 }
 .footer-brand:hover span {
   color: var(--accent);

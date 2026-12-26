@@ -433,7 +433,7 @@
 
   /* ---------- Avatar GitHub con fallback ---------- */
 
-  const avatarTargets = Array.from(document.querySelectorAll('#profilePhoto, #footerLogo'));
+  const avatarTargets = Array.from(document.querySelectorAll('#brandLogo, #profilePhoto, #footerLogo'));
 
   function applyAvatar(src) {
     avatarTargets.forEach((img) => {
